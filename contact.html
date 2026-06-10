@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | تواصل معنا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg: #0f172a; 
+            --card: #1e293b; 
+            --header: rgba(15, 23, 42, 0.92); 
+            --text: #fff; 
+            --sub: #94a3b8; 
+            --accent: #d6b37a; 
+            --glow: rgba(214, 179, 122, 0.25); 
+            --border: rgba(255, 255, 255, 0.08); 
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3); 
+            --base-font-size: 16px; 
+        }
+
+        body.light-mode { 
+            --bg: #faf6ee; 
+            --card: #fff; 
+            --header: rgba(250, 246, 238, 0.92); 
+            --text: #1a1a2e; 
+            --sub: #64748b; 
+            --accent: #b45309; 
+            --glow: rgba(180, 83, 9, 0.15); 
+            --border: rgba(0, 0, 0, 0.08); 
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08); 
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Cairo', sans-serif; 
+        }
+
+        html { 
+            font-size: var(--base-font-size); 
+        }
+
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            overflow-x: hidden; 
+            transition: background 0.4s, color 0.4s; 
+        }
+
+        header { 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 9999; 
+            background: var(--header); 
+            backdrop-filter: blur(16px); 
+            border-bottom: 1px solid var(--border); 
+            min-height: 110px; 
+            display: flex; 
+            align-items: center; 
+        }
+
+        nav { 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 0; 
+        }
+
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+        }
+
+        .logo-img { 
+            width: 85px; 
+            height: 85px; 
+            max-height: 85px; 
+            object-fit: contain; 
+            border-radius: 12px; 
+            transition: 0.3s; 
+            display: block; 
+        }
+
+        .logo-text { 
+            font-size: 1.625rem; 
+            font-weight: 800; 
+            color: var(--accent); 
+        }
+
+        .nav-links { 
+            display: flex; 
+            gap: 4px; 
+            list-style: none; 
+        }
+
+        .nav-links li a { 
+            text-decoration: none; 
+            color: var(--sub); 
+            padding: 8px 14px; 
+            border-radius: 10px; 
+            font-weight: 600; 
+            font-size: 0.875rem; 
+            transition: 0.3s; 
+        }
+
+        .nav-links li a:hover, .nav-links li a.active { 
+            color: var(--accent); 
+            background: var(--glow); 
+        }
+
+        main { 
+            padding-top: 150px; 
+            width: 90%; 
+            max-width: 1000px; 
+            margin: 0 auto 60px; 
+        }
+
+        .contact-wrapper {
+            display: flex;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .contact-box { 
+            flex: 1;
+            background: var(--card); 
+            border: 1px solid var(--border); 
+            border-radius: 24px; 
+            padding: 40px; 
+            box-shadow: var(--shadow); 
+        }
+
+        .contact-box h1 { 
+            font-size: 2rem; 
+            font-weight: 800; 
+            margin-bottom: 8px; 
+            text-align: center; 
+            color: var(--accent); 
+        }
+
+        .contact-box p { 
+            color: var(--sub); 
+            text-align: center; 
+            font-size: 0.938rem; 
+            margin-bottom: 28px; 
+        }
+
+        .info-box {
+            width: 280px;
+            min-width: 280px;
+            background: var(--card); 
+            border: 1px solid var(--border); 
+            border-radius: 24px; 
+            padding: 36px 24px; 
+            box-shadow: var(--shadow); 
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-box h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .info-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        .info-icon {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            background: var(--glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--sub);
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 0.813rem;
+            font-weight: 700;
+            color: var(--text);
+            direction: ltr;
+            text-align: right;
+            word-break: break-all;
+            line-height: 1.4;
+        }
+
+        html[dir="ltr"] .info-value {
+            text-align: left;
+        }
+
+        .info-value a {
+            color: var(--text);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .info-value a:hover {
+            color: var(--accent);
+        }
+
+        .form-g { 
+            margin-bottom: 18px; 
+            text-align: right; 
+        }
+
+        html[dir="ltr"] .form-g { 
+            text-align: left; 
+        }
+
+        .form-g label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            font-size: 0.875rem; 
+        }
+
+        .form-g input, .form-g textarea { 
+            width: 100%; 
+            background: var(--bg); 
+            border: 1px solid var(--border); 
+            border-radius: 12px; 
+            padding: 12px; 
+            color: var(--text); 
+            font-family: 'Cairo', sans-serif; 
+            font-size: 0.875rem; 
+            transition: 0.3s; 
+        }
+
+        .form-g input:focus, .form-g textarea:focus { 
+            border-color: var(--accent); 
+            outline: none; 
+        }
+
+        .btn-send { 
+            background: linear-gradient(135deg, var(--accent), #e8c98a); 
+            color: #0f172a; 
+            border: none; 
+            padding: 14px; 
+            width: 100%; 
+            font-weight: 700; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            transition: 0.3s; 
+            font-family: 'Cairo', sans-serif; 
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px var(--glow);
+        }
+
+        footer { 
+            background: var(--card); 
+            padding: 30px; 
+            text-align: center; 
+            color: var(--sub); 
+            border-top: 1px solid var(--border); 
+            font-size: 0.938rem; 
+        }
+
+        footer strong { 
+            color: var(--accent); 
+        }
+
+        @media(max-width: 900px) {
+            .contact-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .info-box {
+                width: 100%;
+                min-width: unset;
+                max-width: 500px;
+            }
+        }
+
+        @media(max-width: 768px) { 
+            header { 
+                min-height: auto; 
+                padding: 15px 0; 
+            } 
+            main { 
+                padding-top: 220px; 
+            } 
+            nav { 
+                flex-wrap: wrap; 
+                justify-content: center; 
+                gap: 15px; 
+            } 
+            .nav-links { 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            } 
+            .contact-box {
+                padding: 28px 20px;
+            }
+            .info-box {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Musiqati Logo" class="logo-img" onerror="this.src='mosiqati logo.png';">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" id="lnk-kides">التسلية</a></li>
+                <li><a href="about.html" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" class="active" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contact-wrapper">
+            <div class="contact-box">
+                <h1 id="c-title">تواصل معنا ✉️</h1>
+                <p id="c-desc">يسعدنا استقبال استفساراتكم واقتراحاتكم في أي وقت</p>
+                <form onsubmit="event.preventDefault(); alert(localStorage.getItem('musiqati_lang')==='en'?'Message Sent Successfully!':'تم إرسال رسالتك بنجاح!')">
+                    <div class="form-g"> 
+                        <label id="l-name">الاسم الكريم</label> 
+                        <input type="text" required id="p-name"> 
+                    </div>
+                    <div class="form-g"> 
+                        <label id="l-email">البريد الإلكتروني</label> 
+                        <input type="email" required id="p-email"> 
+                    </div>
+                    <div class="form-g"> 
+                        <label id="l-msg">نص الرسالة</label> 
+                        <textarea rows="5" required id="p-msg"></textarea> 
+                    </div>
+                    <button type="submit" class="btn-send" id="btn-submit">إرسال الرسالة الان ←</button>
+                </form>
+            </div>
+            <div class="info-box">
+                <h2 id="info-title">طرق التواصل</h2>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-details">
+                        <span class="info-label" id="info-phone-label">رقم الهاتف</span>
+                        <span class="info-value"><a href="tel:0778601818">0778601818</a></span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div class="info-details">
+                        <span class="info-label" id="info-email-label">البريد الإلكتروني</span>
+                        <span class="info-value"><a href="mailto:kamilkaoud2@gmail.com">kamilkaoud2@gmail.com</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+
+        let currentFontSize = parseInt(localStorage.getItem('musiqati_font_size')) || 16;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+
+        const transData = {
+            en: {
+                dir: 'ltr', lang: 'en', title: 'Musiqati | Contact Us',
+                home: 'Home', shop: 'Store', gifts: 'Gifts', offers: 'Special Offers', kides: 'Fun', about: 'About Us', contact: 'Contact',
+                cT: 'Contact Us ✉️', cD: 'We are pleased to receive your inquiries and suggestions at any time',
+                lName: 'Full Name', lEmail: 'Email Address', lMsg: 'Your Message', btnSubmit: 'Send Message Now →',
+                pName: 'Enter your name', pEmail: 'Enter your email', pMsg: 'Write your message here...',
+                infoTitle: 'Contact Methods', phoneLabel: 'Phone Number', emailLabel: 'Email Address',
+                footer: 'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            },
+            ar: {
+                dir: 'rtl', lang: 'ar', title: 'Musiqati | تواصل معنا',
+                home: 'الرئيسية', shop: 'المتجر', gifts: 'الهدايا', offers: 'العروض الخاصة', kides: 'التسلية', about: 'من نحن', contact: 'تواصل معنا',
+                cT: 'تواصل معنا ✉️', cD: 'يسعدنا استقبال استفساراتكم واقتراحاتكم في أي وقت',
+                lName: 'الاسم', lEmail: 'البريد الإلكتروني', lMsg: 'نص الرسالة', btnSubmit: 'إرسال الرسالة الآن ←',
+                pName: '', pEmail: '', pMsg: '',
+                infoTitle: 'طرق التواصل', phoneLabel: 'رقم الهاتف', emailLabel: 'البريد الإلكتروني',
+                footer: 'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            }
+        };
+
+        function applyLanguage() {
+            let savedLang = localStorage.getItem('musiqati_lang') || 'ar'; 
+            const data = transData[savedLang];
+            document.documentElement.dir = data.dir; 
+            document.documentElement.lang = data.lang; 
+            document.getElementById('page-title').innerText = data.title;
+            document.getElementById('lnk-home').innerText = data.home; 
+            document.getElementById('lnk-shop').innerText = data.shop; 
+            document.getElementById('lnk-gifts').innerText = data.gifts;
+            document.getElementById('lnk-offers').innerText = data.offers; 
+            document.getElementById('lnk-kides').innerText = data.kides;
+            document.getElementById('lnk-about').innerText = data.about; 
+            document.getElementById('lnk-contact').innerText = data.contact;
+            document.getElementById('c-title').innerText = data.cT; 
+            document.getElementById('c-desc').innerText = data.cD;
+            document.getElementById('l-name').innerText = data.lName; 
+            document.getElementById('l-email').innerText = data.lEmail; 
+            document.getElementById('l-msg').innerText = data.lMsg;
+            document.getElementById('btn-submit').innerText = data.btnSubmit; 
+            document.getElementById('p-name').placeholder = data.pName; 
+            document.getElementById('p-email').placeholder = data.pEmail;
+            document.getElementById('p-msg').placeholder = data.pMsg;
+            document.getElementById('info-title').innerText = data.infoTitle;
+            document.getElementById('info-phone-label').innerText = data.phoneLabel;
+            document.getElementById('info-email-label').innerText = data.emailLabel;
+            document.getElementById('footer-text').innerHTML = data.footer;
+        }
+        window.onload = applyLanguage;
+    </script>
+</body>
+</html>

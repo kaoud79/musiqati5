@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | من نحن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --header: rgba(15, 23, 42, 0.92);
+            --text: #fff;
+            --sub: #94a3b8;
+            --accent: #d6b37a;
+            --glow: rgba(214, 179, 122, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --base-font-size: 16px;
+        }
+
+        body.light-mode {
+            --bg: #faf6ee;
+            --card: #fff;
+            --header: rgba(250, 246, 238, 0.92);
+            --text: #1a1a2e;
+            --sub: #64748b;
+            --accent: #b45309;
+            --glow: rgba(180, 83, 9, 0.15);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        body.read-mode-on a,
+        body.read-mode-on button,
+        body.read-mode-on .about-box p {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🔊%3C/text%3E%3C/svg%3E") 4 4, pointer;
+        }
+
+        .read-highlight {
+            outline: 2px solid #2ecc71 !important;
+            outline-offset: 3px !important;
+            border-radius: 12px;
+            transition: outline 0.2s, outline-offset 0.2s;
+        }
+
+        .read-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 99998;
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2);
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .read-toast.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 9999;
+            background: var(--header);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 85px;
+            height: 85px;
+            max-height: 85px;
+            min-width: 85px;
+            object-fit: contain;
+            border-radius: 12px;
+            transition: 0.3s;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 1.625rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--sub);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--accent);
+            background: var(--glow);
+        }
+
+        main {
+            padding-top: 150px;
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .about-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .about-box h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .about-box p {
+            color: var(--sub);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        footer {
+            background: var(--card);
+            padding: 30px;
+            text-align: center;
+            color: var(--sub);
+            border-top: 1px solid var(--border);
+            font-size: 0.938rem;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        @media(max-width: 768px) {
+            header {
+                min-height: auto;
+                padding: 15px 0;
+            }
+            main {
+                padding-top: 220px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .about-box {
+                padding: 30px 20px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .logo-img { width: 60px; height: 60px; min-width: 60px; max-height: 60px; }
+            .logo-text { font-size: 1.3rem; }
+            .nav-links li a { padding: 6px 10px; font-size: 0.8rem; }
+            .about-box { padding: 30px 24px; border-radius: 18px; }
+            .about-box h1 { font-size: 1.8rem; margin-bottom: 16px; }
+            .about-box p { font-size: 1rem; margin-bottom: 20px; line-height: 1.8; }
+            footer { padding: 20px 15px; font-size: 0.85rem; }
+            .read-toast { font-size: 0.8rem; padding: 10px 20px; }
+        }
+
+        @media(max-width: 380px) {
+            .about-box { padding: 24px 18px; border-radius: 16px; }
+            .about-box h1 { font-size: 1.5rem; }
+            .about-box p { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="read-toast" id="readToast">🔊 <span id="readToastText">اضغط مرة ثانية للانتقال</span></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Musiqati Logo" class="logo-img" onerror="this.src='mosiqati logo.png';">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" id="lnk-kides">التسلية</a></li>
+                <li><a href="about.html" class="active" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="about-box">
+            <h1 id="about-title">قصة منصة <span class="hl">موسيقاتي</span> 👥</h1>
+            <p id="p1">تأسست منصة موسيقاتي لتكون المرجع الأول والشامل لكل شغوف بالموسيقى في العالم العربي. نحن لسنا مجرد متجر تقليدي لبيع الآلات، بل نحن واجهة متكاملة تجمع الفن، التميز، والإبداع تحت سقف واحد، لنلبي تطلعات المبتدئين والمحترفين على حد سواء.</p>
+            <p id="p2">نهدف دائماً إلى توفير أفضل المنتجات الأصلية والمضمونة 100% من كبرى الشركات العالمية، بالإضافة إلى سعينا المستمر لتقديم أفضل الخدمات من عروض حصرية، كوبونات جوائز مجانية، ودعم فني متواصل لضمان رحلة موسيقية استثنائية لكل زوارنا.</p>
+        </div>
+    </main>
+
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+
+        let currentFontSize = parseInt(localStorage.getItem('musiqati_font_size')) || 16;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+
+        let readMode = localStorage.getItem('musiqati_read_mode') === 'true';
+        let readToastTimer = null;
+        let lastReadElement = null;
+        let lastReadTimeout = null;
+
+        function syncReadMode() {
+            if (readMode) {
+                document.body.classList.add('read-mode-on');
+            } else {
+                document.body.classList.remove('read-mode-on');
+                speechSynthesis.cancel();
+                clearAllReadHighlights();
+                lastReadElement = null;
+                if (lastReadTimeout) clearTimeout(lastReadTimeout);
+            }
+        }
+
+        function clearAllReadHighlights() {
+            document.querySelectorAll('.read-highlight').forEach(function(el) {
+                el.classList.remove('read-highlight');
+            });
+        }
+
+        function showReadToast(text) {
+            var toast = document.getElementById('readToast');
+            var toastText = document.getElementById('readToastText');
+            if (!toast || !toastText) return;
+            toastText.innerText = text;
+            toast.classList.add('visible');
+            if (readToastTimer) clearTimeout(readToastTimer);
+            readToastTimer = setTimeout(function() {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        function getReadableText(el) {
+            var text = el.innerText || '';
+            text = text.replace(/←|→/g, '').replace(/\s+/g, ' ').trim();
+            return text;
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!readMode) return;
+
+            var el = e.target.closest('a, button, .about-box p');
+            if (!el) return;
+
+            var text = getReadableText(el);
+            if (!text || text.length < 2) return;
+
+            speechSynthesis.cancel();
+            clearAllReadHighlights();
+
+            if (lastReadElement === el) {
+                lastReadElement = null;
+                if (lastReadTimeout) clearTimeout(lastReadTimeout);
+                return;
+            }
+
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            lastReadElement = el;
+            el.classList.add('read-highlight');
+
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            showReadToast(savedLang === 'ar' ? '🔊 اضغط مرة ثانية للانتقال' : '🔊 Click again to navigate');
+
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = savedLang === 'ar' ? 'ar-SA' : 'en-US';
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+
+            utterance.onend = function() {
+                el.classList.remove('read-highlight');
+            };
+
+            utterance.onerror = function() {
+                el.classList.remove('read-highlight');
+            };
+
+            speechSynthesis.speak(utterance);
+
+            if (lastReadTimeout) clearTimeout(lastReadTimeout);
+            lastReadTimeout = setTimeout(function() {
+                el.classList.remove('read-highlight');
+                lastReadElement = null;
+            }, 6000);
+
+        }, true);
+
+        const transData = {
+            en: {
+                dir: 'ltr', lang: 'en', title: 'Musiqati | About Us',
+                home: 'Home', shop: 'Store', gifts: 'Gifts', offers: 'Special Offers', kides: 'Fun', about: 'About Us', contact: 'Contact',
+                aTitle: 'Story of <span class="hl">Musiqati</span> Platform 👥',
+                p1: 'Musiqati platform was established to be the premier and comprehensive reference for every music enthusiast in the Arab world. We are not just a traditional instrument store, but an integrated interface that combines art, excellence, and creativity under one roof, to meet the aspirations of both beginners and professionals alike.',
+                p2: 'We always aim to provide the best 100% original and guaranteed products from major international companies, in addition to our continuous endeavor to provide premium services such as exclusive deals, free gift coupons, and continuous technical support to ensure an exceptional musical journey for all our visitors.',
+                footer: 'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            },
+            ar: {
+                dir: 'rtl', lang: 'ar', title: 'Musiqati | من نحن',
+                home: 'الرئيسية', shop: 'المتجر', gifts: 'الهدايا', offers: 'العروض الخاصة', kides: 'التسلية', about: 'من نحن', contact: 'تواصل معنا',
+                aTitle: 'قصة منصة <span class="hl">موسيقاتي</span> 👥',
+                p1: 'تأسست منصة موسيقاتي لتكون المرجع الأول والشامل لكل شغوف بالموسيقى في العالم العربي نحن لسنا مجرد متجر تقليدي لبيع الالات بل نحن واجهة متكاملة تجمع الفن التميز والإبداع تحت سقف واحد لنلبي تطلعات المبتدئين والمحترفين على حد سواء',
+                p2: 'نهدف دائما إلى توفير أفضل المنتجات الأصلية والمضمونة 100% من كبرى الشركات العالمية بالإضافة إلى سعينا المستمر لتقديم أفضل الخدمات من عروض حصرية كوبونات جوائز مجانية ودعم فني متواصل لضمان رحلة موسيقية استثنائية لكل زوارنا ',
+                footer: 'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            }
+        };
+
+        function applyLanguage() {
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            var data = transData[savedLang];
+            document.documentElement.dir = data.dir;
+            document.documentElement.lang = data.lang;
+            document.getElementById('page-title').innerText = data.title;
+            document.getElementById('lnk-home').innerText = data.home;
+            document.getElementById('lnk-shop').innerText = data.shop;
+            document.getElementById('lnk-gifts').innerText = data.gifts;
+            document.getElementById('lnk-offers').innerText = data.offers;
+            document.getElementById('lnk-kides').innerText = data.kides;
+            document.getElementById('lnk-about').innerText = data.about;
+            document.getElementById('lnk-contact').innerText = data.contact;
+            document.getElementById('about-title').innerHTML = data.aTitle;
+            document.getElementById('p1').innerText = data.p1;
+            document.getElementById('p2').innerText = data.p2;
+            document.getElementById('footer-text').innerHTML = data.footer;
+            document.getElementById('p1').style.textAlign = savedLang === 'en' ? 'left' : 'justify';
+            document.getElementById('p2').style.textAlign = savedLang === 'en' ? 'left' : 'justify';
+        }
+
+        window.onload = function() {
+            applyLanguage();
+            syncReadMode();
+        };
+    </script>
+</body>
+</html>

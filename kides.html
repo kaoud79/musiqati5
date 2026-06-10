@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | التسلية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --header: rgba(15, 23, 42, 0.92);
+            --text: #fff;
+            --sub: #94a3b8;
+            --accent: #d6b37a;
+            --glow: rgba(214, 179, 122, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --correct: #2ecc71;
+            --wrong: #e74c3c;
+            --base-font-size: 16px;
+        }
+        body.light-mode {
+            --bg: #faf6ee;
+            --card: #fff;
+            --header: rgba(250, 246, 238, 0.92);
+            --text: #1a1a2e;
+            --sub: #64748b;
+            --accent: #b45309;
+            --glow: rgba(180, 83, 9, 0.15);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        html { font-size: var(--base-font-size); }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.4s, color 0.4s; min-height: 100vh; }
+        header { position: fixed; width: 100%; top: 0; z-index: 9999; background: var(--header); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); min-height: 110px; display: flex; align-items: center; }
+        nav { width: 90%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { width: 85px; height: 85px; max-height: 85px; min-width: 85px; object-fit: contain; border-radius: 12px; transition: 0.3s; display: block; }
+        .logo-text { font-size: 1.625rem; font-weight: 800; color: var(--accent); }
+        .nav-links { display: flex; gap: 4px; list-style: none; }
+        .nav-links li a { text-decoration: none; color: var(--sub); padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.875rem; transition: 0.3s; white-space: nowrap; }
+        .nav-links li a:hover, .nav-links li a.active { color: var(--accent); background: var(--glow); }
+        main { padding-top: 150px; width: 90%; max-width: 750px; margin: 0 auto 60px; }
+        .game-container { position: relative; }
+        .screen { display: none; animation: fadeSlide 0.5s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        .game-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: var(--shadow); text-align: center; position: relative; overflow: hidden; }
+        .game-card::before { content: ''; position: absolute; top: -60%; left: -30%; width: 160%; height: 160%; background: radial-gradient(ellipse, var(--glow) 0%, transparent 70%); pointer-events: none; }
+        .game-card > * { position: relative; z-index: 1; }
+        .start-icon { font-size: 4.5rem; margin-bottom: 20px; display: block; animation: floatIcon 3s ease-in-out infinite; }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        .game-card h1 { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin-bottom: 16px; }
+        .game-card p { color: var(--sub); font-size: 1.05rem; line-height: 1.85; margin-bottom: 30px; }
+        .diff-selector { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+        .diff-btn { background: var(--bg); border: 2px solid var(--border); color: var(--sub); padding: 12px 28px; border-radius: 14px; cursor: pointer; font-weight: 700; font-size: 1rem; transition: 0.3s; font-family: 'Cairo', sans-serif; }
+        .diff-btn:hover, .diff-btn.selected { border-color: var(--accent); color: var(--accent); background: var(--glow); transform: translateY(-2px); }
+        .start-btn { background: linear-gradient(135deg, var(--accent), #c49a5c); color: #0f172a; border: none; padding: 16px 52px; border-radius: 16px; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; box-shadow: 0 6px 24px rgba(214, 179, 122, 0.35); }
+        .start-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 36px rgba(214, 179, 122, 0.5); }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+        .stat-box { background: var(--bg); border: 1px solid var(--border); padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+        .stat-box .stat-val { color: var(--accent); }
+        .progress-wrap { width: 100%; height: 8px; background: var(--bg); border-radius: 10px; margin-bottom: 32px; overflow: hidden; border: 1px solid var(--border); }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #e8c98a); border-radius: 10px; transition: width 0.5s ease; }
+        .timer-ring { width: 64px; height: 64px; position: relative; }
+        .timer-ring svg { transform: rotate(-90deg); }
+        .timer-ring circle { fill: none; stroke-width: 5; }
+        .timer-ring .ring-bg { stroke: var(--border); }
+        .timer-ring .ring-fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+        .timer-ring .ring-fg.danger { stroke: var(--wrong); }
+        .timer-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+        .timer-text.danger { color: var(--wrong); }
+        .question-area { margin-bottom: 32px; }
+        .q-number { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        .q-text { font-size: 1.25rem; font-weight: 700; line-height: 1.7; margin-bottom: 8px; }
+        .q-hint { color: var(--sub); font-size: 0.88rem; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+        .opt-btn { background: var(--bg); border: 2px solid var(--border); color: var(--text); padding: 18px 16px; border-radius: 16px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: 0.3s; font-family: 'Cairo', sans-serif; text-align: center; line-height: 1.5; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+        .opt-btn:hover:not(.disabled) { border-color: var(--accent); background: var(--glow); transform: translateY(-2px); }
+        .opt-btn.correct { border-color: var(--correct); background: rgba(46, 204, 113, 0.15); color: var(--correct); animation: popCorrect 0.4s ease; }
+        .opt-btn.wrong { border-color: var(--wrong); background: rgba(231, 76, 60, 0.15); color: var(--wrong); animation: shakeWrong 0.4s ease; }
+        .opt-btn.disabled { pointer-events: none; opacity: 0.6; }
+        .opt-btn.correct.disabled { opacity: 1; }
+        @keyframes popCorrect { 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+        .feedback-bar { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 1rem; border-radius: 12px; padding: 10px 20px; margin-bottom: 20px; opacity: 0; transition: 0.3s; }
+        .feedback-bar.show { opacity: 1; }
+        .feedback-bar.fb-correct { background: rgba(46, 204, 113, 0.12); color: var(--correct); }
+        .feedback-bar.fb-wrong { background: rgba(231, 76, 60, 0.12); color: var(--wrong); }
+        .feedback-bar.fb-timeout { background: rgba(241, 196, 15, 0.12); color: #f1c40f; }
+        .next-btn { background: var(--accent); color: #0f172a; border: none; padding: 14px 40px; border-radius: 14px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; display: none; }
+        .next-btn.show { display: inline-block; animation: fadeSlide 0.3s ease; }
+        .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(214, 179, 122, 0.4); }
+        .result-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: var(--shadow); text-align: center; position: relative; overflow: hidden; }
+        .result-card::before { content: ''; position: absolute; top: -60%; left: -30%; width: 160%; height: 160%; background: radial-gradient(ellipse, var(--glow) 0%, transparent 70%); pointer-events: none; }
+        .result-card > * { position: relative; z-index: 1; }
+        .result-emoji { font-size: 5rem; margin-bottom: 20px; display: block; }
+        .result-title { font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+        .result-subtitle { color: var(--sub); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.7; }
+        .score-circle { width: 140px; height: 140px; margin: 0 auto 30px; position: relative; }
+        .score-circle svg { transform: rotate(-90deg); }
+        .score-circle circle { fill: none; stroke-width: 8; }
+        .score-circle .sc-bg { stroke: var(--border); }
+        .score-circle .sc-fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1.5s ease; }
+        .score-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .score-num .big { font-size: 2.4rem; font-weight: 800; color: var(--accent); }
+        .score-num .small { font-size: 0.85rem; color: var(--sub); font-weight: 600; }
+        .stats-row { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+        .mini-stat { background: var(--bg); border: 1px solid var(--border); padding: 14px 24px; border-radius: 14px; text-align: center; min-width: 100px; }
+        .mini-stat .ms-val { font-size: 1.5rem; font-weight: 800; }
+        .mini-stat .ms-label { font-size: 0.8rem; color: var(--sub); font-weight: 600; margin-top: 2px; }
+        .ms-correct .ms-val { color: var(--correct); }
+        .ms-wrong .ms-val { color: var(--wrong); }
+        .ms-time .ms-val { color: #f1c40f; }
+        .result-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .retry-btn { background: linear-gradient(135deg, var(--accent), #c49a5c); color: #0f172a; border: none; padding: 14px 40px; border-radius: 14px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; box-shadow: 0 6px 24px rgba(214, 179, 122, 0.35); }
+        .retry-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(214, 179, 122, 0.5); }
+        .home-btn { background: var(--bg); border: 2px solid var(--border); color: var(--text); padding: 14px 40px; border-radius: 14px; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; text-decoration: none; }
+        .home-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 99990; }
+        .note-float { position: fixed; font-size: 1.6rem; opacity: 0; pointer-events: none; z-index: 99991; animation: noteRise 1.5s ease forwards; }
+        @keyframes noteRise { 0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); } 100% { opacity: 0; transform: translateY(-120px) rotate(40deg) scale(0.4); } }
+        .welcome-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; opacity: 0; animation: welcomeFadeIn 0.5s ease forwards; }
+        @keyframes welcomeFadeIn { to { opacity: 1; } }
+        .welcome-overlay.hiding { animation: welcomeFadeOut 0.4s ease forwards; }
+        @keyframes welcomeFadeOut { to { opacity: 0; pointer-events: none; } }
+        .welcome-box { background: var(--card); border: 2px solid var(--accent); border-radius: 28px; padding: 48px 44px; text-align: center; max-width: 460px; width: 90%; box-shadow: 0 0 60px rgba(214, 179, 122, 0.3), 0 20px 60px rgba(0, 0, 0, 0.4); transform: scale(0.8); animation: welcomePop 0.5s 0.2s ease forwards; }
+        @keyframes welcomePop { to { transform: scale(1); } }
+        .welcome-icon { font-size: 4rem; display: block; margin-bottom: 20px; animation: floatIcon 2.5s ease-in-out infinite; }
+        .welcome-title { font-size: 1.7rem; font-weight: 800; color: var(--accent); margin-bottom: 14px; line-height: 1.5; }
+        .welcome-sub { color: var(--sub); font-size: 1rem; line-height: 1.7; margin-bottom: 28px; }
+        .welcome-close { background: linear-gradient(135deg, var(--accent), #c49a5c); color: #0f172a; border: none; padding: 14px 48px; border-radius: 14px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: 0.3s; font-family: 'Cairo', sans-serif; box-shadow: 0 6px 24px rgba(214, 179, 122, 0.35); }
+        .welcome-close:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 36px rgba(214, 179, 122, 0.5); }
+        footer { background: var(--card); padding: 30px; text-align: center; color: var(--sub); border-top: 1px solid var(--border); font-size: 0.938rem; }
+        footer strong { color: var(--accent); }
+        @media(max-width: 768px) {
+            header { min-height: auto; padding: 15px 0; }
+            main { padding-top: 220px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .options-grid { grid-template-columns: 1fr; }
+            .game-card, .result-card { padding: 30px 20px; border-radius: 18px; }
+        }
+        @media(max-width: 600px) {
+            .logo-img { width: 60px; height: 60px; min-width: 60px; max-height: 60px; }
+            .logo-text { font-size: 1.3rem; }
+            .nav-links li a { padding: 6px 10px; font-size: 0.8rem; }
+            .game-card h1, .result-title { font-size: 1.6rem; }
+            .game-card p, .result-subtitle { font-size: 0.95rem; }
+            .start-icon { font-size: 3.5rem; }
+            .q-text { font-size: 1.1rem; }
+            .opt-btn { padding: 14px 12px; font-size: 0.9rem; min-height: 50px; }
+            .stats-row { gap: 12px; }
+            .mini-stat { padding: 10px 16px; min-width: 80px; }
+            footer { padding: 20px 15px; font-size: 0.85rem; }
+            .welcome-box { padding: 36px 24px; }
+            .welcome-title { font-size: 1.4rem; }
+            .welcome-icon { font-size: 3rem; }
+        }
+        @media(max-width: 380px) {
+            .game-card, .result-card { padding: 24px 16px; border-radius: 16px; }
+            .game-card h1 { font-size: 1.4rem; }
+            .score-circle { width: 110px; height: 110px; }
+            .score-num .big { font-size: 1.8rem; }
+            .welcome-box { padding: 28px 18px; border-radius: 20px; }
+            .welcome-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-box">
+            <span class="welcome-icon">🎵</span>
+            <div class="welcome-title" id="welcomeTitle">اختبر معلوماتك الموسيقية</div>
+            <div class="welcome-sub" id="welcomeSub">هل أنت مستعد لتحدي موسيقي ممتع؟ أجب عن الأسئلة واكتشف مستواك!</div>
+            <button class="welcome-close" id="welcomeClose">حسنا</button>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Musiqati Logo" class="logo-img" onerror="this.src='mosiqati logo.png';">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" class="active" id="lnk-game">التسلية</a></li>
+                <li><a href="about.html" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="game-container">
+            <div class="screen active" id="startScreen">
+                <div class="game-card">
+                    <span class="start-icon">🎵</span>
+                    <h1 id="start-title">اختبر معلوماتك الموسيقية</h1>
+                    <p id="start-desc">انغمس في عالم الموسيقى من خلال أسئلة متنوعة عن الآلات، النوتات، الفنانين، والمزيد. اختر مستوى الصعوبة وابدأ التحدي!</p>
+                    <div class="diff-selector" id="diffSelector">
+                        <button class="diff-btn selected" data-diff="easy" id="diff-easy">سهل</button>
+                        <button class="diff-btn" data-diff="medium" id="diff-medium">متوسط</button>
+                        <button class="diff-btn" data-diff="hard" id="diff-hard">صعب</button>
+                    </div>
+                    <button class="start-btn" id="startBtn" onclick="startGame()">ابدأ التحدي</button>
+                </div>
+            </div>
+            <div class="screen" id="quizScreen">
+                <div class="game-card">
+                    <div class="top-bar">
+                        <div class="stat-box"><span id="scoreLabel">النقاط:</span> <span class="stat-val" id="scoreVal">0</span></div>
+                        <div class="timer-ring" id="timerRing">
+                            <svg width="64" height="64" viewBox="0 0 64 64">
+                                <circle class="ring-bg" cx="32" cy="32" r="28"></circle>
+                                <circle class="ring-fg" id="timerCircle" cx="32" cy="32" r="28" stroke-dasharray="175.93" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="timer-text" id="timerText">15</div>
+                        </div>
+                        <div class="stat-box"><span id="qProgress">1/10</span></div>
+                    </div>
+                    <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+                    <div class="question-area">
+                        <span class="q-number" id="qNumber">السؤال 1</span>
+                        <div class="q-text" id="qText"></div>
+                        <div class="q-hint" id="qHint"></div>
+                    </div>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="feedback-bar" id="feedbackBar"></div>
+                    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+                </div>
+            </div>
+            <div class="screen" id="resultScreen">
+                <div class="result-card">
+                    <span class="result-emoji" id="resultEmoji">🏆</span>
+                    <div class="result-title" id="resultTitle">ممتاز!</div>
+                    <div class="result-subtitle" id="resultSubtitle">أداء رائع، أنت عالم موسيقى حقيقي!</div>
+                    <div class="score-circle">
+                        <svg width="140" height="140" viewBox="0 0 140 140">
+                            <circle class="sc-bg" cx="70" cy="70" r="60"></circle>
+                            <circle class="sc-fg" id="scoreCircle" cx="70" cy="70" r="60" stroke-dasharray="376.99" stroke-dashoffset="376.99"></circle>
+                        </svg>
+                        <div class="score-num">
+                            <span class="big" id="finalScore">0</span>
+                            <span class="small" id="finalScoreLabel">من 10</span>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="mini-stat ms-correct"><div class="ms-val" id="statCorrect">0</div><div class="ms-label" id="lblCorrect">صحيح</div></div>
+                        <div class="mini-stat ms-wrong"><div class="ms-val" id="statWrong">0</div><div class="ms-label" id="lblWrong">خطأ</div></div>
+                        <div class="mini-stat ms-time"><div class="ms-val" id="statTime">0</div><div class="ms-label" id="lblTime">انتهى الوقت</div></div>
+                    </div>
+                    <div class="result-btns">
+                        <button class="retry-btn" onclick="restartGame()" id="retryBtn">إعادة المحاولة</button>
+                        <a href="index.html" class="home-btn" id="homeBtn">العودة للرئيسية</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        var currentFontSize = parseInt(localStorage.getItem('musiqati_font_size')) || 16;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+
+        var audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            return audioCtx;
+        }
+        function playTone(freq, dur, type) {
+            try {
+                var ctx = getAudioCtx();
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + dur);
+            } catch (e) {}
+        }
+        function playCorrectSound() {
+            playTone(523.25, 0.15, 'sine');
+            setTimeout(function () { playTone(659.25, 0.15, 'sine'); }, 100);
+            setTimeout(function () { playTone(783.99, 0.3, 'sine'); }, 200);
+        }
+        function playWrongSound() { playTone(220, 0.3, 'sawtooth'); }
+        function playTimeoutSound() {
+            playTone(330, 0.2, 'triangle');
+            setTimeout(function () { playTone(262, 0.4, 'triangle'); }, 200);
+        }
+        function playStartSound() {
+            playTone(392, 0.1, 'sine');
+            setTimeout(function () { playTone(523.25, 0.1, 'sine'); }, 80);
+            setTimeout(function () { playTone(659.25, 0.1, 'sine'); }, 160);
+            setTimeout(function () { playTone(783.99, 0.25, 'sine'); }, 240);
+        }
+
+        var questions = {
+            ar: {
+                easy: [
+                    { q: "ما هو الآلة الموسيقية التي تعتبر من أكثر الآلات انتشاراً في العالم؟", opts: ["البيانو", "الناي", "الساكسفون", "الهارب"], correct: 0, hint: "آلة ذات مفاتيح" },
+                    { q: "كم عدد الأوتار في الجيتار الكلاسيكي؟", opts: ["4", "5", "6", "8"], correct: 2, hint: "عدد زوجي بين 4 و 8" },
+                    { q: "أي من هذه الآلات ينفخ فيها؟", opts: ["البيانو", "الطبلة", "الناي", "الكمان"], correct: 2, hint: "تستخدم الفم" },
+                    { q: "ما اسم العلامة الموسيقية التي تدل على الصمت؟", opts: ["السلم", "السكون", "الميزان", "الشARP"], correct: 1, hint: "عكس النغمة" },
+                    { q: "أي من التالي يعتبر آلة إيقاعية؟", opts: ["البيانو", "الدف", "الكمان", "الناي"], correct: 1, hint: "تُضرب باليد" },
+                    { q: "ما هو أكبر آلة في عائلة Woodwind؟", opts: ["الفلوت", "الكلارينيت", "الساكسفون", "الكونتراباسون"], correct: 3, hint: "اسمها يعني ضدها الصغير" },
+                    { q: "كم عدد المفاتيح البيضاء في البيانو الكامل؟", opts: ["44", "52", "88", "36"], correct: 1, hint: "أكثر من 50" },
+                    { q: "أي فنان عربي يُلقب بـ'كوكب الشرق'؟", opts: ["فيروز", "أم كلثوم", "وردة", "عبد الحليم"], correct: 1, hint: "اسمها الحقيقي فاطمة" },
+                    { q: "ما هو النطاق الصوتي للسوبرانو؟", opts: ["المنخفض", "المتوسط", "العالي جداً", "الباس"], correct: 2, hint: "أعلى أصوات النساء" },
+                    { q: "أي من هذه الآلات تُعزف بالقوس؟", opts: ["الجيتار", "البيانو", "الكمان", "الناي"], correct: 2, hint: "آلة وترية كلاسيكية" }
+                ],
+                medium: [
+                    { q: "ما هو الفارق الموسيقي بين النغمة C و D على السلم الكبير؟", opts: ["نصف نغمة", "نغمة كاملة", "نغمة ونصف", "نغمتان"], correct: 1, hint: "مسافة واحدة كاملة" },
+                    { q: "من هو مؤلف سيمفونية 'القدر' الشهيرة؟", opts: ["موزارت", "بيتهوفن", "باخ", "شوبرت"], correct: 0, hint: "نمساوي عبقري توفي مبكراً" },
+                    { q: "ما هو المقياس الموسيقي الذي يحتوي على 5 نغمات؟", opts: ["السلم الخماسي", "السلم السداسي", "السلم الكروماتيكي", "السلم البلوز"], correct: 0, hint: "Pentatonic" },
+                    { q: "أي كورد يتكون من النغمات C-E-G؟", opts: ["C minor", "C major", "C diminished", "C augmented"], correct: 1, hint: "كورد فرج" },
+                    { q: "ما هي سرعة الإيقاع Andante؟", opts: ["سريع جداً", "متوسط بطيء", "بطيء جداً", "سريع"], correct: 1, hint: "تعني 'ماشياً' بالإيطالية" },
+                    { q: "كم عدد حركات السيمفونية الكلاسيكية عادةً؟", opts: ["2", "3", "4", "5"], correct: 2, hint: "العدد القياسي منذ هايدن" },
+                    { q: "ما هي الآلة الوطنية لليابان؟", opts: ["السيتار", "الكوتو", "العود", "البنجو"], correct: 1, hint: "آلة وترية يابانية تقليدية" },
+                    { q: "من ابتكر تقنية Twelve-Tone؟", opts: ["ديباسي", "شوينبرج", "سترافينسكي", "بارتوك"], correct: 1, hint: "ملحن نمساوي من فيينا الثانية" },
+                    { q: "ما هو الفرق بين الفورتي والبيانو في الموسيقى؟", opts: ["السرعة", "الارتفاع", "القوة الصوتية", "النوع"], correct: 2, hint: "ديناميكيات الصوت" },
+                    { q: "أي مقام عربي يُعرف بـ'مقام الحجاز'؟", opts: ["راست", "بياتي", "حجاز", "نهاوند"], correct: 2, hint: "يتميز بنغمة ربع" }
+                ],
+                hard: [
+                    { q: "ما هو التردد الصوتي للنغمة A4 بالهرتز حسب المعيار الدولي؟", opts: ["430 Hz", "440 Hz", "450 Hz", "420 Hz"], correct: 1, hint: "معيار ISO 16" },
+                    { q: "من ألّف 'الرباعية الوترية رقم 14' التي عُزفت لأول مرة بعد وفاته؟", opts: ["موزارت", "بيتهوفن", "شوبان", "برامز"], correct: 1, hint: "أصم في أواخر حياته" },
+                    { q: "ما هو المقام العربي الذي يتوافق مع السلم الهارموني الصغير؟", opts: ["كرد", "نهاوند", "عشاق", "حجاز"], correct: 1, hint: "السابع مرتفع بنصف نغمة" },
+                    { q: "كم عدد الأصوات في فترة Octave على السلم الكروماتيكي؟", opts: ["8", "12", "7", "14"], correct: 1, hint: "بما فيها نقطة البداية والنهاية" },
+                    { q: "ما هو الـ Interval بين النغمتين C و F#؟", opts: ["تريتونس", "كوينت مثالي", "رابع مثالي", "سابع كبير"], correct: 0, hint: "3 نغمات كاملة" },
+                    { q: "أي مؤلف عُرف بأسلوب 'الانطباعية' الموسيقية؟", opts: ["رافائيل", "ديباسي", "مانيه", "مونيه"], correct: 1, hint: "فرنسي ألّف 'القمر المنير'" },
+                    { q: "ما هي وظيفة الـ Subdominant في التتابع الهارموني؟", opts: ["الاستقرار", "التوتر قبل الحل", "الابتعاد عن التونيك", "العودة للتونيك"], correct: 2, hint: "الدرجة الرابعة" },
+                    { q: "من هو مؤلف أوبرا 'عاييدة'؟", opts: ["بوتشيني", "فيردي", "روسيني", "دونيزيتي"], correct: 1, hint: "إيطالي ألّفها لتفتح قناة السويس" },
+                    { q: "ما هو الـ Tempo marking الذي يعني 'أسرع مما يمكن'؟", opts: ["Presto", "Prestissimo", "Vivace", "Allegro"], correct: 1, hint: "أسرع علامة إيقاع شائعة" },
+                    { q: "في نظرية الموسيقى العربية، كم عدد المقامات الأساسية؟", opts: ["8", "12", "16", "24"], correct: 0, hint: "تُسمى 'المقامات الثمانية'" }
+                ]
+            },
+            en: {
+                easy: [
+                    { q: "Which instrument is one of the most widespread in the world?", opts: ["Piano", "Flute", "Saxophone", "Harp"], correct: 0, hint: "A keyboard instrument" },
+                    { q: "How many strings does a classical guitar have?", opts: ["4", "5", "6", "8"], correct: 2, hint: "An even number between 4 and 8" },
+                    { q: "Which of these instruments is played by blowing?", opts: ["Piano", "Drum", "Flute", "Violin"], correct: 2, hint: "Uses the mouth" },
+                    { q: "What is the musical sign that indicates silence called?", opts: ["Scale", "Rest", "Measure", "Sharp"], correct: 1, hint: "Opposite of a note" },
+                    { q: "Which of the following is a percussion instrument?", opts: ["Piano", "Tambourine", "Violin", "Flute"], correct: 1, hint: "Struck with the hand" },
+                    { q: "What is the largest instrument in the woodwind family?", opts: ["Flute", "Clarinet", "Saxophone", "Contrabassoon"], correct: 3, hint: "Its name means 'against the small bassoon'" },
+                    { q: "How many white keys are on a full piano?", opts: ["44", "52", "88", "36"], correct: 1, hint: "More than 50" },
+                    { q: "Which Arab artist is known as the 'Star of the East'?", opts: ["Fairuz", "Umm Kulthum", "Warda", "Abdel Halim"], correct: 1, hint: "Her real name is Fatima" },
+                    { q: "What is the vocal range of a soprano?", opts: ["Low", "Medium", "Very high", "Bass"], correct: 2, hint: "The highest female voice" },
+                    { q: "Which of these instruments is played with a bow?", opts: ["Guitar", "Piano", "Violin", "Flute"], correct: 2, hint: "A classical string instrument" }
+                ],
+                medium: [
+                    { q: "What is the musical interval between C and D on a major scale?", opts: ["Half step", "Whole step", "Step and a half", "Two steps"], correct: 1, hint: "One full distance" },
+                    { q: "Who composed the famous 'Destiny' Symphony?", opts: ["Mozart", "Beethoven", "Bach", "Schubert"], correct: 0, hint: "An Austrian genius who died young" },
+                    { q: "Which musical scale contains only 5 notes?", opts: ["Pentatonic", "Hexatonic", "Chromatic", "Blues"], correct: 0, hint: "'Penta' means five" },
+                    { q: "Which chord consists of the notes C-E-G?", opts: ["C minor", "C major", "C diminished", "C augmented"], correct: 1, hint: "A major chord" },
+                    { q: "What is the tempo speed of Andante?", opts: ["Very fast", "Moderately slow", "Very slow", "Fast"], correct: 1, hint: "Means 'walking' in Italian" },
+                    { q: "How many movements does a classical symphony usually have?", opts: ["2", "3", "4", "5"], correct: 2, hint: "The standard number since Haydn" },
+                    { q: "What is the national instrument of Japan?", opts: ["Sitar", "Koto", "Oud", "Banjo"], correct: 1, hint: "A traditional Japanese string instrument" },
+                    { q: "Who invented the Twelve-Tone technique?", opts: ["Debussy", "Schoenberg", "Stravinsky", "Bartok"], correct: 1, hint: "Austrian composer from the Second Viennese School" },
+                    { q: "What is the difference between Forte and Piano in music?", opts: ["Speed", "Pitch", "Volume", "Type"], correct: 2, hint: "Dynamic markings" },
+                    { q: "Which Arabic maqam is known as 'Hijaz'?", opts: ["Rast", "Bayati", "Hijaz", "Nahawand"], correct: 2, hint: "Characterized by quarter tones" }
+                ],
+                hard: [
+                    { q: "What is the frequency of note A4 in Hz according to the international standard?", opts: ["430 Hz", "440 Hz", "450 Hz", "420 Hz"], correct: 1, hint: "ISO 16 standard" },
+                    { q: "Who composed 'String Quartet No. 14' which was first performed after his death?", opts: ["Mozart", "Beethoven", "Chopin", "Brahms"], correct: 1, hint: "Became deaf late in life" },
+                    { q: "Which Arabic maqam corresponds to the harmonic minor scale?", opts: ["Kurd", "Nahawand", "Ashaq", "Hijaz"], correct: 1, hint: "The 7th degree is raised by a half step" },
+                    { q: "How many pitches are in one Octave on the chromatic scale?", opts: ["8", "12", "7", "14"], correct: 1, hint: "Including the starting and ending points" },
+                    { q: "What is the interval between C and F#?", opts: ["Tritone", "Perfect fifth", "Perfect fourth", "Major seventh"], correct: 0, hint: "3 whole tones" },
+                    { q: "Which composer is known for the 'Impressionist' musical style?", opts: ["Raphael", "Debussy", "Manet", "Monet"], correct: 1, hint: "French composer of 'Clair de Lune'" },
+                    { q: "What is the function of the Subdominant in harmonic progression?", opts: ["Stability", "Tension before resolution", "Moving away from tonic", "Returning to tonic"], correct: 2, hint: "The fourth degree" },
+                    { q: "Who composed the opera 'Aida'?", opts: ["Puccini", "Verdi", "Rossini", "Donizetti"], correct: 1, hint: "Italian composer, written for the Suez Canal opening" },
+                    { q: "What tempo marking means 'faster than possible'?", opts: ["Presto", "Prestissimo", "Vivace", "Allegro"], correct: 1, hint: "The fastest common tempo marking" },
+                    { q: "In Arabic music theory, how many basic maqamat are there?", opts: ["8", "12", "16", "24"], correct: 0, hint: "Called 'The Eight Maqamat'" }
+                ]
+            }
+        };
+
+        var difficulty = 'easy';
+        var currentLang = 'ar';
+        var currentQ = 0;
+        var score = 0;
+        var correctCount = 0;
+        var wrongCount = 0;
+        var timeoutCount = 0;
+        var totalQ = 10;
+        var timerInterval = null;
+        var timeLeft = 15;
+        var maxTime = 15;
+        var answered = false;
+        var shuffledQuestions = [];
+        var circumference = 2 * Math.PI * 28;
+        var scoreCircumference = 2 * Math.PI * 60;
+
+        var diffBtns = document.querySelectorAll('.diff-btn');
+        diffBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                diffBtns.forEach(function (b) { b.classList.remove('selected'); });
+                btn.classList.add('selected');
+                difficulty = btn.getAttribute('data-diff');
+                playTone(440, 0.1, 'sine');
+            });
+        });
+
+        function shuffleArray(arr) {
+            var a = arr.slice();
+            for (var i = a.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+            }
+            return a;
+        }
+
+        function startGame() {
+            playStartSound();
+            currentLang = localStorage.getItem('musiqati_lang') || 'ar';
+            var pool = questions[currentLang][difficulty];
+            shuffledQuestions = shuffleArray(pool).slice(0, totalQ);
+            currentQ = 0;
+            score = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            timeoutCount = 0;
+            answered = false;
+            maxTime = difficulty === 'easy' ? 20 : difficulty === 'medium' ? 15 : 10;
+            showScreen('quizScreen');
+            loadQuestion();
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
+            document.getElementById(id).classList.add('active');
+        }
+
+        function loadQuestion() {
+            answered = false;
+            var q = shuffledQuestions[currentQ];
+            document.getElementById('scoreVal').innerText = score;
+            document.getElementById('qProgress').innerText = (currentQ + 1) + '/' + totalQ;
+            document.getElementById('progressFill').style.width = ((currentQ) / totalQ * 100) + '%';
+            document.getElementById('qNumber').innerText = (currentLang === 'ar' ? 'السؤال ' : 'Question ') + (currentQ + 1);
+            document.getElementById('qText').innerText = q.q;
+            document.getElementById('qHint').innerText = (currentLang === 'ar' ? '💡 تلميح: ' : '💡 Hint: ') + q.hint;
+            var grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            q.opts.forEach(function (opt, i) {
+                var btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.setAttribute('data-idx', i);
+                btn.addEventListener('click', function () { selectAnswer(i); });
+                grid.appendChild(btn);
+            });
+            var fb = document.getElementById('feedbackBar');
+            fb.className = 'feedback-bar';
+            fb.innerText = '';
+            document.getElementById('nextBtn').classList.remove('show');
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = maxTime;
+            var circle = document.getElementById('timerCircle');
+            var text = document.getElementById('timerText');
+            circle.style.strokeDashoffset = '0';
+            circle.classList.remove('danger');
+            text.classList.remove('danger');
+            text.innerText = timeLeft;
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(function () {
+                timeLeft--;
+                if (timeLeft < 0) timeLeft = 0;
+                text.innerText = timeLeft;
+                var offset = circumference * (1 - timeLeft / maxTime);
+                circle.style.strokeDashoffset = offset;
+                if (timeLeft <= 3) {
+                    circle.classList.add('danger');
+                    text.classList.add('danger');
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function handleTimeout() {
+            if (answered) return;
+            answered = true;
+            timeoutCount++;
+            playTimeoutSound();
+            var q = shuffledQuestions[currentQ];
+            var btns = document.querySelectorAll('.opt-btn');
+            btns.forEach(function (b, i) {
+                b.classList.add('disabled');
+                if (i === q.correct) b.classList.add('correct');
+            });
+            var fb = document.getElementById('feedbackBar');
+            fb.className = 'feedback-bar fb-timeout show';
+            fb.innerText = currentLang === 'ar' ? '⏰ انتهى الوقت! الإجابة الصحيحة: ' + q.opts[q.correct] : "⏰ Time's up! Correct answer: " + q.opts[q.correct];
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function selectAnswer(idx) {
+            if (answered) return;
+            answered = true;
+            clearInterval(timerInterval);
+            var q = shuffledQuestions[currentQ];
+            var btns = document.querySelectorAll('.opt-btn');
+            btns.forEach(function (b, i) {
+                if (i !== idx && i !== q.correct) b.classList.add('disabled');
+            });
+            if (idx === q.correct) {
+                var timeBonus = Math.floor(timeLeft / maxTime * 5);
+                var diffBonus = difficulty === 'easy' ? 5 : difficulty === 'medium' ? 8 : 12;
+                var points = diffBonus + timeBonus;
+                score += points;
+                correctCount++;
+                btns[idx].classList.add('correct');
+                playCorrectSound();
+                spawnNotes(btns[idx]);
+                var fb = document.getElementById('feedbackBar');
+                fb.className = 'feedback-bar fb-correct show';
+                fb.innerText = currentLang === 'ar' ? '✅ إجابة صحيحة! +' + points + ' نقطة' : '✅ Correct! +' + points + ' points';
+            } else {
+                wrongCount++;
+                btns[idx].classList.add('wrong');
+                btns[q.correct].classList.add('correct');
+                playWrongSound();
+                var fb = document.getElementById('feedbackBar');
+                fb.className = 'feedback-bar fb-wrong show';
+                fb.innerText = currentLang === 'ar' ? '❌ إجابة خاطئة! الإجابة: ' + q.opts[q.correct] : '❌ Wrong! Answer: ' + q.opts[q.correct];
+            }
+            btns.forEach(function (b) { b.classList.add('disabled'); });
+            document.getElementById('scoreVal').innerText = score;
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function spawnNotes(el) {
+            var notes = ['♪', '♫', '♬', '🎵', '🎶'];
+            var rect = el.getBoundingClientRect();
+            for (var i = 0; i < 5; i++) {
+                (function (i) {
+                    setTimeout(function () {
+                        var n = document.createElement('div');
+                        n.className = 'note-float';
+                        n.innerText = notes[Math.floor(Math.random() * notes.length)];
+                        n.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                        n.style.top = (rect.top + Math.random() * rect.height * 0.5) + 'px';
+                        n.style.color = 'var(--accent)';
+                        document.body.appendChild(n);
+                        setTimeout(function () { n.remove(); }, 1500);
+                    }, i * 80);
+                })(i);
+            }
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ >= totalQ) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            showScreen('resultScreen');
+            clearInterval(timerInterval);
+            var pct = correctCount / totalQ;
+            var emoji, title, subtitle;
+            if (pct >= 0.9) {
+                emoji = '🏆';
+                title = currentLang === 'ar' ? 'عبقري الموسيقى!' : 'Music Genius!';
+                subtitle = currentLang === 'ar' ? 'أداء أسطوري، أنت بحق عالم موسيقي!' : 'Legendary performance, you are truly a music scholar!';
+                launchConfetti();
+            } else if (pct >= 0.7) {
+                emoji = '🌟';
+                title = currentLang === 'ar' ? 'ممتاز!' : 'Excellent!';
+                subtitle = currentLang === 'ar' ? 'معلوماتك الموسيقية رائعة، استمر!' : 'Your music knowledge is great, keep going!';
+                launchConfetti();
+            } else if (pct >= 0.5) {
+                emoji = '👍';
+                title = currentLang === 'ar' ? 'جيد جداً' : 'Very Good';
+                subtitle = currentLang === 'ar' ? 'أداء جيد، حاول مرة أخرى للتحسن!' : 'Good effort, try again to improve!';
+            } else if (pct >= 0.3) {
+                emoji = '📚';
+                title = currentLang === 'ar' ? 'لا بأس' : 'Not Bad';
+                subtitle = currentLang === 'ar' ? 'تحتاج المزيد من التعلم، لا تستسلم!' : 'You need more practice, don\'t give up!';
+            } else {
+                emoji = '🎹';
+                title = currentLang === 'ar' ? 'ابدأ رحلتك الموسيقية' : 'Start Your Music Journey';
+                subtitle = currentLang === 'ar' ? 'الموسيقى بحر واسع، ابدأ بالتعلم من متجرنا!' : 'Music is a vast ocean, start learning from our store!';
+            }
+            document.getElementById('resultEmoji').innerText = emoji;
+            document.getElementById('resultTitle').innerText = title;
+            document.getElementById('resultSubtitle').innerText = subtitle;
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('finalScoreLabel').innerText = currentLang === 'ar' ? 'نقطة' : 'points';
+            document.getElementById('statCorrect').innerText = correctCount;
+            document.getElementById('statWrong').innerText = wrongCount;
+            document.getElementById('statTime').innerText = timeoutCount;
+            var scoreCircle = document.getElementById('scoreCircle');
+            scoreCircle.style.strokeDashoffset = scoreCircumference;
+            setTimeout(function () {
+                var offset = scoreCircumference * (1 - pct);
+                scoreCircle.style.strokeDashoffset = offset;
+            }, 100);
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function restartGame() {
+            showScreen('startScreen');
+        }
+
+        var confettiParticles = [];
+        var confettiAnimating = false;
+
+        function launchConfetti() {
+            var canvas = document.getElementById('confettiCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            var ctx = canvas.getContext('2d');
+            confettiParticles = [];
+            var colors = ['#d6b37a', '#e8c98a', '#c49a5c', '#2ecc71', '#f1c40f', '#e74c3c', '#3498db', '#9b59b6'];
+            for (var i = 0; i < 120; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: Math.random() * 3 + 2,
+                    vx: (Math.random() - 0.5) * 2,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                animateConfetti(canvas, ctx);
+            }
+        }
+
+        function animateConfetti(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            var alive = false;
+            confettiParticles.forEach(function (p) {
+                if (p.opacity <= 0) return;
+                alive = true;
+                p.y += p.vy;
+                p.x += p.vx;
+                p.rot += p.rotSpeed;
+                if (p.y > canvas.height * 0.8) p.opacity -= 0.02;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot * Math.PI / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            if (alive) {
+                requestAnimationFrame(function () { animateConfetti(canvas, ctx); });
+            } else {
+                confettiAnimating = false;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        var transData = {
+            en: {
+                dir: 'ltr',
+                lang: 'en',
+                title: 'Musiqati | Entertainment',
+                home: 'Home',
+                shop: 'Store',
+                gifts: 'Gifts',
+                offers: 'Special Offers',
+                about: 'About Us',
+                contact: 'Contact',
+                game: 'Entertainment',
+                startTitle: 'Test Your Music Knowledge',
+                startDesc: 'Dive into the world of music through diverse questions about instruments, notes, artists, and more. Choose your difficulty and start the challenge!',
+                diffEasy: 'Easy',
+                diffMedium: 'Medium',
+                diffHard: 'Hard',
+                startBtn: 'Start Challenge',
+                scoreLabel: 'Score:',
+                nextBtn: 'Next Question',
+                retryBtn: 'Try Again',
+                homeBtn: 'Back to Home',
+                lblCorrect: 'Correct',
+                lblWrong: 'Wrong',
+                lblTime: 'Timeout',
+                welcomeTitle: 'Test Your Music Knowledge',
+                welcomeSub: 'Are you ready for a fun musical challenge? Answer the questions and discover your level!',
+                welcomeClose: 'OK',
+                footer: 'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            },
+            ar: {
+                dir: 'rtl',
+                lang: 'ar',
+                title: 'Musiqati | التسلية',
+                home: 'الرئيسية',
+                shop: 'المتجر',
+                gifts: 'الهدايا',
+                offers: 'العروض الخاصة',
+                about: 'من نحن',
+                contact: 'تواصل معنا',
+                game: 'التسلية',
+                startTitle: 'اختبر معلوماتك الموسيقية',
+                startDesc: 'انغمس في عالم الموسيقى من خلال أسئلة متنوعة عن الآلات، النوتات، الفنانين، والمزيد. اختر مستوى الصعوبة وابدأ التحدي!',
+                diffEasy: 'سهل',
+                diffMedium: 'متوسط',
+                diffHard: 'صعب',
+                startBtn: 'ابدأ التحدي',
+                scoreLabel: 'النقاط:',
+                nextBtn: 'السؤال التالي',
+                retryBtn: 'إعادة المحاولة',
+                homeBtn: 'العودة للرئيسية',
+                lblCorrect: 'صحيح',
+                lblWrong: 'خطأ',
+                lblTime: 'انتهى الوقت',
+                welcomeTitle: 'اختبر معلوماتك الموسيقية',
+                welcomeSub: 'هل أنت مستعد لتحدي موسيقي ممتع؟ أجب عن الأسئلة واكتشف مستواك!',
+                welcomeClose: 'حسناً',
+                footer: 'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            }
+        };
+
+        function applyLanguage() {
+            var lang = localStorage.getItem('musiqati_lang') || 'ar';
+            var d = transData[lang];
+            document.documentElement.dir = d.dir;
+            document.documentElement.lang = d.lang;
+            document.getElementById('page-title').innerText = d.title;
+            document.getElementById('lnk-home').innerText = d.home;
+            document.getElementById('lnk-shop').innerText = d.shop;
+            document.getElementById('lnk-gifts').innerText = d.gifts;
+            document.getElementById('lnk-offers').innerText = d.offers;
+            document.getElementById('lnk-game').innerText = d.game;
+            document.getElementById('lnk-about').innerText = d.about;
+            document.getElementById('lnk-contact').innerText = d.contact;
+            document.getElementById('start-title').innerText = d.startTitle;
+            document.getElementById('start-desc').innerText = d.startDesc;
+            document.getElementById('diff-easy').innerText = d.diffEasy;
+            document.getElementById('diff-medium').innerText = d.diffMedium;
+            document.getElementById('diff-hard').innerText = d.diffHard;
+            document.getElementById('startBtn').innerText = d.startBtn;
+            document.getElementById('scoreLabel').innerText = d.scoreLabel;
+            document.getElementById('nextBtn').innerText = d.nextBtn;
+            document.getElementById('retryBtn').innerText = d.retryBtn;
+            document.getElementById('homeBtn').innerText = d.homeBtn;
+            document.getElementById('lblCorrect').innerText = d.lblCorrect;
+            document.getElementById('lblWrong').innerText = d.lblWrong;
+            document.getElementById('lblTime').innerText = d.lblTime;
+            document.getElementById('welcomeTitle').innerText = d.welcomeTitle;
+            document.getElementById('welcomeSub').innerText = d.welcomeSub;
+            document.getElementById('welcomeClose').innerText = d.welcomeClose;
+            document.getElementById('footer-text').innerHTML = d.footer;
+        }
+
+        document.getElementById('welcomeClose').addEventListener('click', function () {
+            var overlay = document.getElementById('welcomeOverlay');
+            overlay.classList.add('hiding');
+            playTone(523.25, 0.15, 'sine');
+            setTimeout(function () { overlay.remove(); }, 400);
+        });
+
+        window.onload = function () {
+            applyLanguage();
+        };
+
+        window.addEventListener('resize', function () {
+            var canvas = document.getElementById('confettiCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

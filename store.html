@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | المتجر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#0f172a;--card:#1e293b;--header:rgba(15,23,42,0.92);--text:#fff;--sub:#94a3b8;--accent:#d6b37a;--glow:rgba(214,179,122,0.25);--border:rgba(255,255,255,0.08);--shadow:0 8px 32px rgba(0,0,0,0.3);--base-font-size:16px}
+        body.light-mode{--bg:#faf6ee;--card:#fff;--header:rgba(250,246,238,0.92);--text:#1a1a2e;--sub:#64748b;--accent:#b45309;--glow:rgba(180,83,9,0.15);--border:rgba(0,0,0,0.08);--shadow:0 8px 32px rgba(0,0,0,0.08)}
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+        html{font-size:var(--base-font-size)}
+        body{background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s}
+        header{position:fixed;width:100%;top:0;z-index:9999;background:var(--header);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);min-height:110px;display:flex;align-items:center}
+        nav{width:90%;max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+        .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+        .logo-img{width:85px;height:85px;max-height:85px;min-width:85px;object-fit:contain;border-radius:12px;transition:.3s;display:block}
+        .logo:hover .logo-img{transform:scale(1.05)}
+        .logo-text{font-size:1.625rem;font-weight:800;color:var(--accent)}
+        .nav-links{display:flex;gap:4px;list-style:none}
+        .nav-links li a{text-decoration:none;color:var(--sub);padding:8px 14px;border-radius:10px;font-weight:600;font-size:.875rem;transition:.3s;white-space:nowrap}
+        .nav-links li a:hover,.nav-links li a.active{color:var(--accent);background:var(--glow)}
+        .nav-ctrl{display:flex;align-items:center;gap:8px}
+        .cart-trigger-btn,.wallet-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.938rem;transition:.3s;position:relative}
+        .cart-trigger-btn:hover,.wallet-btn:hover{border-color:var(--accent);color:var(--accent)}
+        .cart-badge{position:absolute;top:-5px;right:-5px;background:#e74c3c;color:white;font-size:.75rem;padding:2px 6px;border-radius:50%;font-weight:700}
+        .wallet-balance{font-size:.75rem;color:var(--accent);font-weight:700;position:absolute;bottom:-5px;right:-5px;background:var(--bg);padding:1px 5px;border-radius:6px;border:1px solid var(--border);white-space:nowrap}
+        main{padding-top:150px;width:90%;max-width:1200px;margin:0 auto 60px;text-align:center}
+        .page-hdr h1{font-size:2.5rem;font-weight:800;margin-bottom:12px}
+        .page-hdr h1 .hl{color:var(--accent)}
+        .page-hdr p{color:var(--sub);font-size:1.063rem;margin-bottom:30px}
+        .search-wrap{position:relative;width:100%;max-width:520px;margin:0 auto 10px}
+        .search-wrap .search-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:1.15rem;color:var(--sub);pointer-events:none;transition:color .3s}
+        html[dir="rtl"] .search-wrap .search-icon{right:18px}
+        html[dir="ltr"] .search-wrap .search-icon{left:18px}
+        .search-input{width:100%;padding:14px 50px 14px 18px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-family:'Cairo',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:.3s;box-shadow:var(--shadow)}
+        html[dir="ltr"] .search-input{padding:14px 18px 14px 50px}
+        .search-input::placeholder{color:var(--sub);font-weight:400}
+        .search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),var(--shadow)}
+        .search-input:focus~.search-icon{color:var(--accent)}
+        .search-clear{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--sub);font-size:1.1rem;cursor:pointer;padding:4px 8px;border-radius:6px;transition:.2s;display:none}
+        .search-clear.visible{display:block}
+        .search-clear:hover{color:#e74c3c;background:rgba(231,76,60,.12)}
+        html[dir="rtl"] .search-clear{left:12px}
+        html[dir="ltr"] .search-clear{right:12px}
+        .search-results-count{margin-bottom:24px;color:var(--sub);font-size:.95rem;font-weight:600;min-height:24px;transition:.3s}
+        .search-results-count .count-num{color:var(--accent);font-weight:800}
+        .no-results-msg{display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:var(--sub);gap:12px;grid-column:1/-1}
+        .no-results-msg.visible{display:flex}
+        .no-results-msg .no-res-icon{font-size:3.5rem;opacity:.5}
+        .no-results-msg span{font-size:1.1rem;font-weight:600}
+        .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;width:100%}
+        .product-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:.35s;text-align:center;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+        .product-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+        .product-card.hidden{display:none}
+        .p-image{width:auto;height:120px;object-fit:contain;margin:0 auto 12px;display:block;border-radius:8px}
+        .product-card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px;min-height:35px;display:flex;align-items:center;justify-content:center}
+        .product-card p{color:var(--sub);font-size:.85rem;margin-bottom:15px;min-height:45px}
+        .p-price{font-size:1.25rem;font-weight:800;color:var(--accent);margin-bottom:15px}
+        .rating-container{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}
+        .stars{display:flex;gap:6px;font-size:1.6rem;cursor:pointer;direction:ltr}
+        .stars .star{color:var(--border);transition:color .2s,transform .2s}
+        .stars .star.active,.stars .star:hover{color:var(--accent);transform:scale(1.15)}
+        .btn-submit-rating{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:5px 14px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.3s;font-family:'Cairo',sans-serif}
+        .btn-submit-rating:hover{background:var(--accent);color:var(--bg)}
+        .btn-add{background:linear-gradient(135deg,var(--accent),#e8c98a);color:#0f172a;border:none;padding:10px;width:100%;font-weight:700;border-radius:10px;cursor:pointer;transition:.3s;margin-top:auto;font-family:'Cairo',sans-serif}
+        .btn-add:hover{transform:scale(1.02)}
+        .btn-sound{background:rgba(214,179,122,.15);border:1px solid rgba(214,179,122,.3);color:var(--accent);padding:8px 12px;width:100%;font-weight:600;border-radius:10px;cursor:pointer;transition:.3s;margin-bottom:10px;font-family:'Cairo',sans-serif;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:6px}
+        .btn-sound:hover{background:rgba(214,179,122,.25);border-color:var(--accent);transform:scale(1.02)}
+        .btn-sound.playing{background:rgba(46,204,113,.2);border-color:#2ecc71;color:#2ecc71}
+        .btn-sound .sound-icon{font-size:1.1rem;transition:.3s}
+        .btn-sound.playing .sound-icon{animation:soundPulse .5s ease infinite alternate}
+        @keyframes soundPulse{from{transform:scale(1)}to{transform:scale(1.25)}}
+        .cart-sidebar{position:fixed;top:0;bottom:0;left:0;width:360px;max-width:100%;background:var(--card);border-left:1px solid var(--border);box-shadow:-5px 0 25px rgba(0,0,0,.5);z-index:10000;padding:30px 24px;transition:transform .3s ease;display:flex;flex-direction:column;text-align:right;height:100vh;height:100dvh;overflow:hidden}
+        html[dir="rtl"] .cart-sidebar{left:auto;right:-410px;border-left:none;border-right:1px solid var(--border);box-shadow:5px 0 25px rgba(0,0,0,.5);transform:translateX(100%)}
+        html[dir="ltr"] .cart-sidebar{left:auto;right:-410px;transform:translateX(100%)}
+        html[dir="rtl"] .cart-sidebar.open{transform:translateX(-100%);right:0}
+        html[dir="ltr"] .cart-sidebar.open{transform:translateX(100%);right:0}
+        .cart-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:15px;flex-shrink:0}
+        .cart-hdr h2{font-size:1.4rem;font-weight:800;color:var(--accent)}
+        .close-cart{background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;font-weight:bold}
+        .close-cart:hover{color:#e74c3c}
+        .cart-items{flex:1;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;margin-bottom:20px;overscroll-behavior:contain}
+        .cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed var(--border);font-size:.95rem;gap:10px}
+        .cart-item-info{display:flex;align-items:center;gap:8px}
+        .cart-item-img{width:35px;height:35px;object-fit:contain;border-radius:4px;background:#fff;padding:2px}
+        .cart-item-ctrl{display:flex;align-items:center;gap:12px}
+        .btn-remove{background:none;border:none;color:#ff6b6b;cursor:pointer;font-size:1rem;transition:.2s;padding:2px 6px;border-radius:4px}
+        .btn-remove:hover{background:rgba(255,107,107,.15);color:#ff4747}
+        .cart-total{font-size:1.25rem;font-weight:700;margin-bottom:25px;display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:15px;flex-shrink:0}
+        .btn-checkout{background:#2ecc71;color:white;border:none;padding:14px;width:100%;font-weight:700;border-radius:12px;cursor:pointer;transition:.3s;text-align:center;font-size:1rem;flex-shrink:0}
+        .btn-checkout:hover{background:#27ae60}
+        .cart-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:9999;display:none;backdrop-filter:blur(4px)}
+        .cart-overlay.open{display:block}
+        footer{background:var(--card);padding:30px;text-align:center;color:var(--sub);border-top:1px solid var(--border);font-size:.938rem}
+        footer strong{color:var(--accent)}
+        .payment-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:20000;display:none;align-items:center;justify-content:center;padding:20px}
+        .payment-overlay.open{display:flex}
+        .payment-modal{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 80px rgba(0,0,0,.5);animation:payModalIn .4s ease;position:relative}
+        @keyframes payModalIn{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+        .pay-modal-close{position:absolute;top:16px;background:none;border:none;color:var(--sub);font-size:1.4rem;cursor:pointer;padding:4px 10px;border-radius:8px;transition:.2s;z-index:5}
+        html[dir="rtl"] .pay-modal-close{left:16px}
+        html[dir="ltr"] .pay-modal-close{right:16px}
+        .pay-modal-close:hover{color:#e74c3c;background:rgba(231,76,60,.12)}
+        .pay-method-selector{display:flex;gap:12px;padding:24px 28px 0;margin-bottom:20px;flex-wrap:wrap}
+        .pay-method-btn{flex:1;padding:14px 10px;border:2px solid var(--border);border-radius:14px;background:var(--bg);color:var(--sub);font-family:'Cairo',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:8px;min-width:120px}
+        .pay-method-btn:hover{border-color:var(--accent);color:var(--text)}
+        .pay-method-btn.active{border-color:var(--accent);color:var(--accent);background:var(--glow);box-shadow:0 0 0 3px var(--glow)}
+        .visa-card-preview{width:100%;max-width:380px;margin:0 auto;aspect-ratio:1.586;border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .4s ease}
+        .visa-card-preview:hover{transform:perspective(600px) rotateY(-3deg) rotateX(2deg)}
+        html[dir="rtl"] .visa-card-preview:hover{transform:perspective(600px) rotateY(3deg) rotateX(2deg)}
+        .visa-card-preview::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(214,179,122,.15) 0%,transparent 60%);pointer-events:none}
+        .visa-card-preview::after{content:'';position:absolute;bottom:-30%;left:-30%;width:80%;height:80%;background:radial-gradient(circle,rgba(214,179,122,.08) 0%,transparent 60%);pointer-events:none}
+        .card-top-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+        .card-chip{width:46px;height:34px;border-radius:6px;background:linear-gradient(135deg,#d6b37a,#e8c98a,#c9a265);position:relative;overflow:hidden}
+        .card-chip::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60%;height:60%;border:1.5px solid rgba(0,0,0,.15);border-radius:3px}
+        .card-chip::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%)}
+        .card-contactless{color:rgba(255,255,255,.6);font-size:1.5rem;transform:rotate(90deg)}
+        .card-number-display{font-family:'Courier New',monospace;font-size:1.3rem;letter-spacing:3px;color:rgba(255,255,255,.92);text-align:center;position:relative;z-index:2;direction:ltr;font-weight:600}
+        .card-bottom-row{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2}
+        .card-holder-display,.card-expiry-display{display:flex;flex-direction:column;gap:4px}
+        .card-label{font-size:.6rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;direction:ltr}
+        .card-holder-name{font-size:.85rem;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px;direction:ltr;font-weight:600;min-width:120px}
+        .card-expiry-val{font-size:.85rem;color:rgba(255,255,255,.85);direction:ltr;font-weight:600;font-family:'Courier New',monospace}
+        .card-brand-logo{display:flex;align-items:center;gap:0}
+        .card-brand-logo .visa-text{font-size:1.6rem;font-weight:800;font-style:italic;color:#1a1f71;background:rgba(255,255,255,.9);padding:2px 10px;border-radius:4px;letter-spacing:1px}
+        .payment-form-section{padding:24px 28px 0}
+        .pay-section-title{font-size:1.1rem;font-weight:700;margin-bottom:20px;color:var(--text);display:flex;align-items:center;gap:8px}
+        .pay-section-title .lock-icon{color:#2ecc71}
+        .pay-order-summary{background:rgba(214,179,122,.08);border:1px solid rgba(214,179,122,.15);border-radius:12px;padding:14px 16px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center}
+        .pay-order-summary .summary-label{color:var(--sub);font-size:.875rem}
+        .pay-order-summary .summary-amount{color:var(--accent);font-size:1.2rem;font-weight:800}
+        .pay-field{margin-bottom:16px}
+        .pay-field label{display:block;font-size:.8rem;color:var(--sub);margin-bottom:6px;font-weight:600}
+        .pay-field input{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:.3s;direction:ltr;text-align:left}
+        .pay-field input::placeholder{color:var(--sub);opacity:.5;font-weight:400}
+        .pay-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+        .pay-field input.error{border-color:#e74c3c;box-shadow:0 0 0 3px rgba(231,76,60,.2)}
+        .pay-field .field-error{color:#e74c3c;font-size:.75rem;margin-top:4px;display:none;font-weight:600}
+        .pay-field .field-error.visible{display:block}
+        .pay-row{display:flex;gap:12px}
+        .pay-row .pay-field{flex:1}
+        .pay-row .pay-field.cvv-field{flex:.7}
+        .pay-submit-section{padding:20px 28px 28px}
+        .btn-pay-submit{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#1a1f71,#0f3460);color:white;font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+        .btn-pay-submit::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transition:.5s}
+        .btn-pay-submit:hover::before{left:100%}
+        .btn-pay-submit:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(26,31,113,.4)}
+        .btn-pay-submit:disabled{opacity:.6;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+        .btn-pay-submit .spinner{display:none;width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+        .btn-pay-submit.loading .spinner{display:block}
+        .btn-pay-submit.loading .btn-pay-text{display:none}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .pay-secure-note{text-align:center;margin-top:14px;font-size:.78rem;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px}
+        .pay-success-view{display:none;text-align:center;padding:50px 28px 40px}
+        .pay-success-view.visible{display:block;animation:successFade .5s ease}
+        @keyframes successFade{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+        .success-check-circle{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#27ae60);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 30px rgba(46,204,113,.3);animation:successPop .5s ease .2s both}
+        @keyframes successPop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+        .success-check-circle svg{width:44px;height:44px}
+        .success-check-circle svg .check-path{stroke:white;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .5s ease .6s forwards}
+        @keyframes drawCheck{to{stroke-dashoffset:0}}
+        .success-title{font-size:1.5rem;font-weight:800;color:#2ecc71;margin-bottom:10px}
+        .success-desc{color:var(--sub);font-size:.95rem;margin-bottom:8px;line-height:1.7}
+        .success-order-id{display:inline-block;background:rgba(214,179,122,.1);border:1px solid rgba(214,179,122,.2);border-radius:8px;padding:8px 18px;font-family:'Courier New',monospace;font-size:.9rem;color:var(--accent);font-weight:700;margin:12px 0 28px;direction:ltr}
+        .btn-pay-done{background:linear-gradient(135deg,var(--accent),#e8c98a);color:#0f172a;border:none;padding:14px 40px;font-weight:700;border-radius:12px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1rem;transition:.3s}
+        .btn-pay-done:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--glow)}
+        .wallet-section{padding:24px 28px 0}
+        .wallet-balance-display{background:linear-gradient(135deg,#3498db,#2980b9);border-radius:16px;padding:20px;color:white;margin-bottom:20px;text-align:center;box-shadow:0 8px 24px rgba(52,152,219,.3)}
+        .wallet-balance-label{font-size:.9rem;opacity:.9;margin-bottom:6px}
+        .wallet-balance-amount{font-size:2rem;font-weight:800}
+        .wallet-actions{display:flex;gap:10px;margin-top:16px}
+        .wallet-action-btn{flex:1;padding:10px;border-radius:10px;border:none;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;transition:.3s;font-size:.9rem}
+        .wallet-add-btn{background:rgba(255,255,255,.2);color:white}
+        .wallet-add-btn:hover{background:rgba(255,255,255,.3)}
+        .wallet-insufficient{color:#e74c3c;font-size:.85rem;font-weight:600;text-align:center;margin-bottom:12px;display:none}
+        .wallet-insufficient.visible{display:block}
+        .wallet-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:25000;display:none;align-items:center;justify-content:center;padding:20px}
+        .wallet-overlay.open{display:flex}
+        .wallet-modal{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px;width:100%;max-width:400px;box-shadow:0 25px 80px rgba(0,0,0,.5);animation:payModalIn .4s ease;position:relative}
+        .wallet-modal-close{position:absolute;top:16px;background:none;border:none;color:var(--sub);font-size:1.4rem;cursor:pointer;padding:4px 10px;border-radius:8px;transition:.2s;z-index:5}
+        html[dir="rtl"] .wallet-modal-close{left:16px}
+        html[dir="ltr"] .wallet-modal-close{right:16px}
+        .wallet-modal-close:hover{color:#e74c3c;background:rgba(231,76,60,.12)}
+        .wallet-modal h3{color:var(--accent);font-size:1.3rem;margin-bottom:20px;text-align:center}
+        .wallet-amount-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+        .wallet-amount-btn{padding:12px 8px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:.3s}
+        .wallet-amount-btn:hover{border-color:var(--accent);color:var(--accent)}
+        .wallet-amount-btn.active{border-color:var(--accent);background:var(--glow);color:var(--accent)}
+        .wallet-custom-amount{margin-bottom:20px}
+        .wallet-custom-amount input{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:.3s;direction:ltr;text-align:center}
+        .wallet-custom-amount input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+        .btn-wallet-add{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#3498db,#2980b9);color:white;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:.3s}
+        .btn-wallet-add:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(52,152,219,.4)}
+        body.read-mode-on a,body.read-mode-on button,body.read-mode-on .product-card{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🔊%3C/text%3E%3C/svg%3E") 4 4,pointer}
+        body.read-mode-on .cart-trigger-btn,body.read-mode-on .wallet-btn,body.read-mode-on .btn-sound,body.read-mode-on .btn-add,body.read-mode-on .btn-remove,body.read-mode-on .close-cart,body.read-mode-on .btn-checkout,body.read-mode-on .btn-pay-submit,body.read-mode-on .btn-pay-done,body.read-mode-on .pay-modal-close,body.read-mode-on .search-clear,body.read-mode-on .btn-submit-rating,body.read-mode-on .wallet-amount-btn,body.read-mode-on .btn-wallet-add,body.read-mode-on .wallet-modal-close,body.read-mode-on .wallet-action-btn{cursor:pointer}
+        .read-highlight{outline:2px solid #2ecc71!important;outline-offset:3px!important;border-radius:12px;transition:outline .2s,outline-offset .2s}
+        .read-toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card);border:1px solid #2ecc71;color:#2ecc71;padding:12px 28px;border-radius:14px;font-size:.9rem;font-weight:700;z-index:99998;box-shadow:0 8px 30px rgba(46,204,113,.2);transition:transform .4s ease;display:flex;align-items:center;gap:8px;white-space:nowrap}
+        .read-toast.visible{transform:translateX(-50%) translateY(0)}
+        @media(max-width:768px){header{min-height:auto;padding:15px 0}main{padding-top:220px}nav{flex-wrap:wrap;justify-content:center;gap:15px}.nav-links{flex-wrap:wrap;justify-content:center}.search-wrap{max-width:100%}}
+        @media(max-width:600px){.logo-img{width:60px;height:60px;min-width:60px;max-height:60px}.logo-text{font-size:1.3rem}.nav-links li a{padding:6px 10px;font-size:.8rem}.nav-ctrl{gap:6px}.cart-trigger-btn,.wallet-btn{padding:6px 10px;font-size:.8rem}.products-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}.product-card{padding:15px;border-radius:16px}.product-card h3{font-size:1rem;min-height:30px}.product-card p{font-size:.8rem;min-height:38px;margin-bottom:10px}.p-price{font-size:1.1rem;margin-bottom:12px}.btn-sound{padding:6px 10px;font-size:.8rem;margin-bottom:8px}.cart-sidebar{padding:20px 16px}footer{padding:20px 15px;font-size:.85rem}.read-toast{font-size:.8rem;padding:10px 20px}.stars{font-size:1.3rem}.pay-method-selector{gap:8px}.pay-method-btn{padding:10px 8px;font-size:.8rem;min-width:100px}.wallet-balance-amount{font-size:1.6rem}}
+        @media(max-width:500px){.visa-card-preview{padding:20px 16px}.card-number-display{font-size:1rem;letter-spacing:2px}.payment-form-section{padding:20px 18px 0}.pay-submit-section{padding:20px 18px 24px}.pay-row{flex-direction:column;gap:0}.pay-method-selector{padding:20px 18px 0}.wallet-section{padding:20px 18px 0}.wallet-amount-options{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:380px){.pay-method-btn{padding:10px 6px;font-size:.8rem;gap:5px}.btn-pay-submit{padding:12px;font-size:.95rem}.page-hdr h1{font-size:1.8rem}.page-hdr p{font-size:.95rem}.cart-item-info span{font-size:.85rem}.btn-sound{font-size:.75rem;padding:5px 8px}}
+    </style>
+</head>
+<body>
+    <div class="read-toast" id="readToast">🔊 <span id="readToastText">اضغط مرة ثانية للانتقال</span></div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="payment-overlay" id="paymentOverlay">
+        <div class="payment-modal">
+            <button class="pay-modal-close" onclick="closePayment()" id="payCloseBtn">&times;</button>
+            <div id="payFormView">
+                <form id="paymentForm" onsubmit="return processPayment(event)">
+                    <div class="pay-method-selector">
+                        <button type="button" class="pay-method-btn active" data-method="card" onclick="selectPayMethod('card')">💳 <span id="txtMethodCard">بطاقة ائتمان</span></button>
+                        <button type="button" class="pay-method-btn" data-method="wallet" onclick="selectPayMethod('wallet')">👛 <span id="txtMethodWallet">محفظة</span></button>
+                        <button type="button" class="pay-method-btn" data-method="cod" onclick="selectPayMethod('cod')">🚚 <span id="txtMethodCod">الدفع عند الاستلام</span></button>
+                    </div>
+                    <div id="cardDetailsSection">
+                        <div style="padding:0 28px">
+                            <div class="visa-card-preview" id="visaCardPreview">
+                                <div class="card-top-row"><div class="card-chip"></div><span class="card-contactless">📡</span></div>
+                                <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+                                <div class="card-bottom-row">
+                                    <div class="card-holder-display"><span class="card-label">CARD HOLDER</span><span class="card-holder-name" id="cardHolderDisplay">YOUR NAME</span></div>
+                                    <div class="card-expiry-display"><span class="card-label">EXPIRES</span><span class="card-expiry-val" id="cardExpDisplay">MM/YY</span></div>
+                                    <div class="card-brand-logo"><span class="visa-text">VISA</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-form-section">
+                            <div class="pay-section-title"><span class="lock-icon">🔒</span><span id="payFormTitle">بيانات الدفع الآمن</span></div>
+                            <div class="pay-order-summary"><span class="summary-label" id="paySummaryLabel">المبلغ المطلوب:</span><span class="summary-amount" id="paySummaryAmount">0 $</span></div>
+                            <div class="pay-field"><label id="labelCardNum">رقم البطاقة</label><input type="text" id="inputCardNum" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumber(this);updateCardPreview();" autocomplete="off"><div class="field-error" id="errCardNum"></div></div>
+                            <div class="pay-field"><label id="labelHolderName">اسم حامل البطاقة</label><input type="text" id="inputHolderName" placeholder="AHMAD KHALIL" oninput="updateCardPreview();" autocomplete="off"><div class="field-error" id="errHolderName"></div></div>
+                            <div class="pay-row">
+                                <div class="pay-field"><label id="labelExpiry">تاريخ الانتهاء</label><input type="text" id="inputExpiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this);updateCardPreview();" autocomplete="off"><div class="field-error" id="errExpiry"></div></div>
+                                <div class="pay-field cvv-field"><label>CVV</label><input type="password" id="inputCvv" placeholder="•••" maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')" autocomplete="off"><div class="field-error" id="errCvv"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wallet-section" id="walletDetailsSection" style="display:none">
+                        <div class="pay-section-title"><span class="lock-icon">👛</span><span id="walletFormTitle">الدفع بالمحفظة</span></div>
+                        <div class="pay-order-summary"><span class="summary-label" id="paySummaryLabelWallet">المبلغ المطلوب:</span><span class="summary-amount" id="paySummaryAmountWallet">0 $</span></div>
+                        <div class="wallet-balance-display">
+                            <div class="wallet-balance-label" id="walletBalanceLabel">رصيد المحفظة</div>
+                            <div class="wallet-balance-amount" id="walletBalanceDisplay">0 $</div>
+                            <div class="wallet-actions">
+                                <button type="button" class="wallet-action-btn wallet-add-btn" onclick="openWalletTopUp()" id="walletAddBtn">+ إضافة رصيد</button>
+                            </div>
+                        </div>
+                        <div class="wallet-insufficient" id="walletInsufficient">رصيد المحفظة غير كافي لإتمام هذه العملية</div>
+                    </div>
+                    <div class="pay-submit-section">
+                        <div class="pay-order-summary" id="codSummaryBox" style="display:none;margin-bottom:20px"><span class="summary-label" id="paySummaryLabel2">المبلغ المطلوب:</span><span class="summary-amount" id="paySummaryAmount2">0 $</span></div>
+                        <button type="submit" class="btn-pay-submit" id="btnPaySubmit"><span class="btn-pay-text" id="btnPayText">ادفع الآن</span><div class="spinner"></div></button>
+                        <div class="pay-secure-note" id="paySecureNote">🔐 <span>معاملة مشفرة وآمنة بالكامل</span></div>
+                    </div>
+                </form>
+            </div>
+            <div class="pay-success-view" id="paySuccessView">
+                <div class="success-check-circle"><svg viewBox="0 0 40 40"><path class="check-path" d="M10 20 L17 27 L30 13"/></svg></div>
+                <div class="success-title" id="successTitle">تم الدفع بنجاح!</div>
+                <div class="success-desc" id="successDesc">شكراً لك على ثقتك بـ Musiqati<br>سيتم توصيل طلبك في أقرب وقت</div>
+                <div class="success-order-id" id="successOrderId">ORD-000000</div>
+                <button class="btn-pay-done" onclick="finishPayment()" id="btnDone">تمام</button>
+            </div>
+        </div>
+    </div>
+    <div class="wallet-overlay" id="walletOverlay">
+        <div class="wallet-modal">
+            <button class="wallet-modal-close" onclick="closeWalletTopUp()">&times;</button>
+            <h3 id="walletModalTitle">إضافة رصيد للمحفظة</h3>
+            <div class="wallet-amount-options" id="walletAmountOptions">
+                <button type="button" class="wallet-amount-btn" onclick="selectWalletAmount(50)">50 $</button>
+                <button type="button" class="wallet-amount-btn" onclick="selectWalletAmount(100)">100 $</button>
+                <button type="button" class="wallet-amount-btn" onclick="selectWalletAmount(200)">200 $</button>
+                <button type="button" class="wallet-amount-btn" onclick="selectWalletAmount(500)">500 $</button>
+                <button type="button" class="wallet-amount-btn" onclick="selectWalletAmount(1000)">1000 $</button>
+                <button type="button" class="wallet-amount-btn active" onclick="selectWalletAmount(0)">أخرى</button>
+            </div>
+            <div class="wallet-custom-amount">
+                <input type="number" id="walletCustomAmount" placeholder="أدخل المبلغ المطلوب" min="1" oninput="handleCustomWalletAmount()">
+            </div>
+            <button type="button" class="btn-wallet-add" onclick="addWalletBalance()" id="btnWalletAdd">إضافة الرصيد</button>
+        </div>
+    </div>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="ملف العمل/صور/mosiqati logo.png" alt="Musiqati Logo" class="logo-img" onerror="tryAlternativeLogo(this);">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" class="active" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" id="lnk-game">التسلية</a></li>
+                <li><a href="about.html" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-ctrl">
+                <button class="wallet-btn" onclick="toggleWallet()" id="walletBtn">👛 <span class="wallet-balance" id="navWalletBalance">0 $</span></button>
+                <button class="cart-trigger-btn" onclick="toggleCart()">🛒 <span class="cart-badge" id="cartBadge">0</span></button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="page-hdr">
+            <h1 id="hdr-title">متجر <span class="hl">الآلات الموسيقية</span> 🏪</h1>
+            <p id="hdr-desc">تصفح تشكيلتنا المميزة من الآلات الموسيقية الأصلية بأعلى جودة</p>
+        </div>
+        <div class="search-wrap">
+            <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن آلة موسيقية..." oninput="handleSearch()">
+            <span class="search-icon">🔍</span>
+            <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+        </div>
+        <div class="search-results-count" id="searchResultsCount"></div>
+        <div class="products-grid" id="productsContainer"></div>
+    </main>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-hdr"><h2 id="cart-title">سلة المشتريات 🛒</h2><button class="close-cart" onclick="toggleCart()">&times;</button></div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total"><span id="txt-total-label">المجموع الاجمالي:</span><span id="cartTotal">0 $</span></div>
+        <button class="btn-checkout" onclick="checkout()" id="btn-checkout">إتمام الطلب الآن</button>
+    </div>
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+    <script>
+        var selectedPayMethod='card',currentPlayingBtn=null,activeOscillators=[],audioCtx=null,selectedWalletAmount=0;
+        var readMode=localStorage.getItem('musiqati_read_mode')==='true',readToastTimer=null,lastReadElement=null,lastReadTimeout=null;
+        if(readMode)document.body.classList.add('read-mode-on');
+        if(localStorage.getItem('theme')==='light')document.body.classList.add('light-mode');
+        var currentFontSize=parseInt(localStorage.getItem('musiqati_font_size'))||16;
+        document.documentElement.style.setProperty('--base-font-size',currentFontSize+'px');
+        function clearAllReadHighlights(){document.querySelectorAll('.read-highlight').forEach(function(el){el.classList.remove('read-highlight')})}
+        function showReadToast(text){var toast=document.getElementById('readToast'),toastText=document.getElementById('readToastText');if(!toast||!toastText)return;toastText.innerText=text;toast.classList.add('visible');if(readToastTimer)clearTimeout(readToastTimer);readToastTimer=setTimeout(function(){toast.classList.remove('visible')},2500)}
+        function isControlElement(el){if(!el)return true;var c=['cart-trigger-btn','wallet-btn','cart-badge','search-clear','close-cart','btn-remove','pay-modal-close','btn-pay-done','btn-sound','btn-add','btn-submit-rating','wallet-amount-btn','btn-wallet-add','wallet-modal-close','wallet-action-btn'];for(var i=0;i<c.length;i++){if(el.classList.contains(c[i]))return true}if(el.id==='payCloseBtn')return true;return false}
+        function getReadableText(el){var text=el.innerText||'';return text.replace(/←|→/g,'').replace(/\s+/g,' ').trim()}
+        document.addEventListener('click',function(e){if(!readMode)return;var el=e.target.closest('a,button,.product-card,.btn-p,.btn-s');if(!el)return;if(isControlElement(el))return;var text=getReadableText(el);if(!text||text.length<2)return;speechSynthesis.cancel();clearAllReadHighlights();if(lastReadElement===el){lastReadElement=null;if(lastReadTimeout)clearTimeout(lastReadTimeout);return}e.preventDefault();e.stopImmediatePropagation();lastReadElement=el;el.classList.add('read-highlight');var savedLang=localStorage.getItem('musiqati_lang')||'ar';showReadToast(savedLang==='ar'?'🔊 اضغط مرة ثانية للانتقال':'🔊 Click again to navigate');var utterance=new SpeechSynthesisUtterance(text);utterance.lang=savedLang==='ar'?'ar-SA':'en-US';utterance.rate=0.95;utterance.pitch=1;utterance.onend=function(){el.classList.remove('read-highlight')};utterance.onerror=function(){el.classList.remove('read-highlight')};speechSynthesis.speak(utterance);if(lastReadTimeout)clearTimeout(lastReadTimeout);lastReadTimeout=setTimeout(function(){el.classList.remove('read-highlight');lastReadElement=null},6000)},true);
+        function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+        function stopAllSounds(){activeOscillators.forEach(function(item){try{item.osc.stop()}catch(e){}try{item.gain.disconnect()}catch(e){}});activeOscillators=[]}
+        function playGuitar(){var ctx=getAudioCtx(),now=ctx.currentTime;[329.63,392,440,329.63,392,523.25].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type='triangle';osc.frequency.setValueAtTime(freq,now+i*.35);filter.type='lowpass';filter.frequency.setValueAtTime(2000,now+i*.35);gain.gain.setValueAtTime(0,now+i*.35);gain.gain.linearRampToValueAtTime(.35,now+i*.35+.02);gain.gain.exponentialRampToValueAtTime(.15,now+i*.35+.15);gain.gain.exponentialRampToValueAtTime(.001,now+i*.35+.32);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.35);osc.stop(now+i*.35+.35);activeOscillators.push({osc:osc,gain:gain})})}
+        function playPiano(){var ctx=getAudioCtx(),now=ctx.currentTime;[261.63,329.63,392,523.25].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+i*.5);gain.gain.setValueAtTime(0,now+i*.5);gain.gain.linearRampToValueAtTime(.4,now+i*.5+.01);gain.gain.exponentialRampToValueAtTime(.2,now+i*.5+.3);gain.gain.exponentialRampToValueAtTime(.001,now+i*.5+.9);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.5);osc.stop(now+i*.5+.95);activeOscillators.push({osc:osc,gain:gain})})}
+        function playDrums(){var ctx=getAudioCtx(),now=ctx.currentTime;for(var i=0;i<4;i++){var t=now+i*.3,kickOsc=ctx.createOscillator(),kickGain=ctx.createGain();kickOsc.type='sine';kickOsc.frequency.setValueAtTime(150,t);kickOsc.frequency.exponentialRampToValueAtTime(40,t+.15);kickGain.gain.setValueAtTime(.6,t);kickGain.gain.exponentialRampToValueAtTime(.001,t+.2);kickOsc.connect(kickGain);kickGain.connect(ctx.destination);kickOsc.start(t);kickOsc.stop(t+.2);activeOscillators.push({osc:kickOsc,gain:kickGain});if(i%2===1){var noise=ctx.createBufferSource(),buf=ctx.createBuffer(1,ctx.sampleRate*.05,ctx.sampleRate),data=buf.getChannelData(0);for(var j=0;j<data.length;j++)data[j]=Math.random()*2-1;noise.buffer=buf;var hihatFilter=ctx.createBiquadFilter();hihatFilter.type='highpass';hihatFilter.frequency.setValueAtTime(8000,t);var hihatGain=ctx.createGain();hihatGain.gain.setValueAtTime(.2,t);hihatGain.gain.exponentialRampToValueAtTime(.001,t+.05);noise.connect(hihatFilter);hihatFilter.connect(hihatGain);hihatGain.connect(ctx.destination);noise.start(t);noise.stop(t+.06);activeOscillators.push({osc:noise,gain:hihatGain})}}}
+        function playViolin(){var ctx=getAudioCtx(),now=ctx.currentTime;var osc=ctx.createOscillator(),gain=ctx.createGain(),vibrato=ctx.createOscillator(),vibratoGain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(440,now);vibrato.type='sine';vibrato.frequency.setValueAtTime(5.5,now);vibratoGain.gain.setValueAtTime(8,now);vibrato.connect(vibratoGain);vibratoGain.connect(osc.frequency);var filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(3000,now);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.2,now+.3);gain.gain.setValueAtTime(.2,now+1.2);gain.gain.exponentialRampToValueAtTime(.001,now+1.8);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+1.85);vibrato.start(now);vibrato.stop(now+1.85);activeOscillators.push({osc:osc,gain:gain});activeOscillators.push({osc:vibrato,gain:vibratoGain})}
+        function playTrumpet(){var ctx=getAudioCtx(),now=ctx.currentTime;[466.16,523.25,587.33].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(freq,now+i*.4);var filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(1500,now+i*.4);filter.Q.setValueAtTime(2,now+i*.4);gain.gain.setValueAtTime(0,now+i*.4);gain.gain.linearRampToValueAtTime(.25,now+i*.4+.05);gain.gain.setValueAtTime(.25,now+i*.4+.2);gain.gain.exponentialRampToValueAtTime(.001,now+i*.4+.38);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.4);osc.stop(now+i*.4+.4);activeOscillators.push({osc:osc,gain:gain})})}
+        function playBanjo(){var ctx=getAudioCtx(),now=ctx.currentTime;[293.66,369.99,440,293.66].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='square';osc.frequency.setValueAtTime(freq,now+i*.2);var filter=ctx.createBiquadFilter();filter.type='highpass';filter.frequency.setValueAtTime(500,now+i*.2);gain.gain.setValueAtTime(0,now+i*.2);gain.gain.linearRampToValueAtTime(.25,now+i*.2+.005);gain.gain.exponentialRampToValueAtTime(.08,now+i*.2+.05);gain.gain.exponentialRampToValueAtTime(.001,now+i*.2+.18);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.2);osc.stop(now+i*.2+.2);activeOscillators.push({osc:osc,gain:gain})})}
+        function playUkulele(){var ctx=getAudioCtx(),now=ctx.currentTime;[392,440,523.25,587.33].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(freq,now+i*.25);var filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(3500,now+i*.25);gain.gain.setValueAtTime(0,now+i*.25);gain.gain.linearRampToValueAtTime(.3,now+i*.25+.01);gain.gain.exponentialRampToValueAtTime(.1,now+i*.25+.1);gain.gain.exponentialRampToValueAtTime(.001,now+i*.25+.22);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.25);osc.stop(now+i*.25+.25);activeOscillators.push({osc:osc,gain:gain})})}
+        function playAccordion(){var ctx=getAudioCtx(),now=ctx.currentTime;[[261.63,329.63,392],[293.66,369.99,440]].forEach(function(chord,ci){chord.forEach(function(freq){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(freq,now+ci*.8);var filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(1500,now+ci*.8);gain.gain.setValueAtTime(0,now+ci*.8);gain.gain.linearRampToValueAtTime(.12,now+ci*.8+.05);gain.gain.setValueAtTime(.12,now+ci*.8+.5);gain.gain.exponentialRampToValueAtTime(.001,now+ci*.8+.75);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now+ci*.8);osc.stop(now+ci*.8+.8);activeOscillators.push({osc:osc,gain:gain})})})}
+        function playMicrophone(){var ctx=getAudioCtx(),now=ctx.currentTime;[261.63,293.66,329.63,349.23,392,440].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+i*.18);gain.gain.setValueAtTime(0,now+i*.18);gain.gain.linearRampToValueAtTime(.35,now+i*.18+.02);gain.gain.exponentialRampToValueAtTime(.15,now+i*.18+.1);gain.gain.exponentialRampToValueAtTime(.001,now+i*.18+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.18);osc.stop(now+i*.18+.18);activeOscillators.push({osc:osc,gain:gain})})}
+        function playHeadphones(){var ctx=getAudioCtx(),now=ctx.currentTime;var bass=ctx.createOscillator(),bassGain=ctx.createGain();bass.type='sine';bass.frequency.setValueAtTime(110,now);bassGain.gain.setValueAtTime(.3,now);bassGain.gain.exponentialRampToValueAtTime(.001,now+1.5);bass.connect(bassGain);bassGain.connect(ctx.destination);bass.start(now);bass.stop(now+1.55);activeOscillators.push({osc:bass,gain:bassGain});[440,494,523,587,659,587,523,494].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+i*.18);gain.gain.setValueAtTime(.2,now+i*.18);gain.gain.exponentialRampToValueAtTime(.001,now+i*.18+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.18);osc.stop(now+i*.18+.18);activeOscillators.push({osc:osc,gain:gain})})}
+        function playMegaphone(){var ctx=getAudioCtx(),now=ctx.currentTime;for(var i=0;i<3;i++){var t=now+i*.5,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='square';osc.frequency.setValueAtTime(800,t);osc.frequency.linearRampToValueAtTime(600,t+.2);var distortion=ctx.createWaveShaper(),curve=new Float32Array(256);for(var j=0;j<256;j++){var x=(j/128)-1;curve[j]=(Math.PI+50)*x/(Math.PI+50*Math.abs(x))}distortion.curve=curve;gain.gain.setValueAtTime(.3,t);gain.gain.exponentialRampToValueAtTime(.001,t+.4);osc.connect(distortion);distortion.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.42);activeOscillators.push({osc:osc,gain:gain})}}
+        function playDjembe(){var ctx=getAudioCtx(),now=ctx.currentTime;[0,.15,.3,.45,.6,.75,.9,1.05].forEach(function(time,i){var t=now+time,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';var freq=i%3===0?180:i%3===1?250:120;osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(freq*.3,t+.1);var vol=i%3===0?.5:i%3===1?.35:.45;gain.gain.setValueAtTime(vol,t);gain.gain.exponentialRampToValueAtTime(.001,t+.12);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.13);activeOscillators.push({osc:osc,gain:gain})})}
+        function playFlute(){var ctx=getAudioCtx(),now=ctx.currentTime;[523.25,587.33,659.25,783.99,659.25,587.33,523.25].forEach(function(freq,i){var osc=ctx.createOscillator(),gain=ctx.createGain(),vibrato=ctx.createOscillator(),vibGain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+i*.2);vibrato.type='sine';vibrato.frequency.setValueAtTime(4,now+i*.2);vibGain.gain.setValueAtTime(3,now+i*.2);vibrato.connect(vibGain);vibGain.connect(osc.frequency);gain.gain.setValueAtTime(0,now+i*.2);gain.gain.linearRampToValueAtTime(.25,now+i*.2+.03);gain.gain.exponentialRampToValueAtTime(.15,now+i*.2+.1);gain.gain.exponentialRampToValueAtTime(.001,now+i*.2+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.2);osc.stop(now+i*.2+.2);vibrato.start(now+i*.2);vibrato.stop(now+i*.2+.2);activeOscillators.push({osc:osc,gain:gain});activeOscillators.push({osc:vibrato,gain:vibGain})})}
+        var soundFunctions={p1:playGuitar,p2:playPiano,p3:playDrums,p4:playViolin,p5:playTrumpet,p7:playBanjo,p8:playUkulele,p9:playAccordion,p10:playMicrophone,p11:playHeadphones,p12:playMegaphone,p13:playDjembe,p14:playFlute};
+        function playSound(key,btnElement){var savedLang=localStorage.getItem('musiqati_lang')||'ar';if(currentPlayingBtn===btnElement){stopAllSounds();btnElement.classList.remove('playing');btnElement.querySelector('.sound-icon').innerText='🔊';btnElement.querySelector('.sound-text').innerText=transData[savedLang].listenSound;currentPlayingBtn=null;return}stopAllSounds();if(currentPlayingBtn){currentPlayingBtn.classList.remove('playing');currentPlayingBtn.querySelector('.sound-icon').innerText='🔊';currentPlayingBtn.querySelector('.sound-text').innerText=transData[savedLang].listenSound}if(soundFunctions[key]){soundFunctions[key]();btnElement.classList.add('playing');btnElement.querySelector('.sound-icon').innerText='⏸️';btnElement.querySelector('.sound-text').innerText=transData[savedLang].stopSound;currentPlayingBtn=btnElement;setTimeout(function(){if(currentPlayingBtn===btnElement){btnElement.classList.remove('playing');btnElement.querySelector('.sound-icon').innerText='🔊';btnElement.querySelector('.sound-text').innerText=transData[savedLang].listenSound;currentPlayingBtn=null}},2500)}}
+        function toggleCart(){document.getElementById('cartSidebar').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open')}
+        function getWalletBalance(){return parseFloat(localStorage.getItem('musiqati_wallet_balance'))||0}
+        function updateWalletBalanceUI(){var balance=getWalletBalance(),savedLang=localStorage.getItem('musiqati_lang')||'ar',balanceText=savedLang==='en'?'$'+balance.toFixed(2):balance.toFixed(2)+' $';document.getElementById('navWalletBalance').innerText=balanceText;var wbd=document.getElementById('walletBalanceDisplay');if(wbd)wbd.innerText=balanceText}
+        function toggleWallet(){var savedLang=localStorage.getItem('musiqati_lang')||'ar',balance=getWalletBalance(),balanceText=savedLang==='en'?'$'+balance.toFixed(2):balance.toFixed(2)+' $';alert(savedLang==='en'?'Your wallet balance: '+balanceText:'رصيد محفظتك: '+balanceText)}
+        function selectWalletAmount(amount){selectedWalletAmount=amount;document.querySelectorAll('.wallet-amount-btn').forEach(function(btn){btn.classList.remove('active')});event.target.classList.add('active');document.getElementById('walletCustomAmount').value=amount===0?'':amount}
+        function handleCustomWalletAmount(){var customAmount=parseFloat(document.getElementById('walletCustomAmount').value);document.querySelectorAll('.wallet-amount-btn').forEach(function(btn){btn.classList.remove('active')});if(customAmount>0){document.querySelectorAll('.wallet-amount-btn')[5].classList.add('active');selectedWalletAmount=customAmount}else{selectedWalletAmount=0}}
+        function openWalletTopUp(){document.getElementById('walletOverlay').classList.add('open');document.getElementById('walletCustomAmount').value='';selectedWalletAmount=0;document.querySelectorAll('.wallet-amount-btn').forEach(function(btn){btn.classList.remove('active')});document.querySelectorAll('.wallet-amount-btn')[5].classList.add('active')}
+        function closeWalletTopUp(){document.getElementById('walletOverlay').classList.remove('open')}
+        function addWalletBalance(){var amount=selectedWalletAmount;if(amount<=0)amount=parseFloat(document.getElementById('walletCustomAmount').value);var savedLang=localStorage.getItem('musiqati_lang')||'ar';if(isNaN(amount)||amount<=0){alert(savedLang==='en'?'Please enter a valid amount':'يرجى إدخال مبلغ صالح');return}var currentBalance=getWalletBalance(),newBalance=currentBalance+amount;localStorage.setItem('musiqati_wallet_balance',newBalance.toFixed(2));updateWalletBalanceUI();closeWalletTopUp();var balanceText=savedLang==='en'?'$'+newBalance.toFixed(2):newBalance.toFixed(2)+' $';alert(savedLang==='en'?'Successfully added '+amount+'$. New balance: '+balanceText:'تم إضافة '+amount+'$ بنجاح. الرصيد الجديد: '+balanceText)}
+        var productsData=[{id:1,file:'Screenshot 2026-06-01 201031.png',price:120,key:'p1',hasSound:true},{id:2,file:'Screenshot 2026-06-01 130133.png',price:350,key:'p2',hasSound:true},{id:3,file:'Screenshot 2026-06-01 192848.png',price:500,key:'p3',hasSound:true},{id:4,file:'Screenshot 2026-06-01 195023.png',price:220,key:'p4',hasSound:true},{id:5,file:'Screenshot 2026-06-01 212154.png',price:180,key:'p5',hasSound:true},{id:7,file:'Screenshot 2026-06-01 195124.png',price:140,key:'p7',hasSound:true},{id:8,file:'Screenshot 2026-06-01 201438.png',price:90,key:'p8',hasSound:true},{id:9,file:'Screenshot 2026-06-01 201159.png',price:310,key:'p9',hasSound:true},{id:10,file:'Screenshot 2026-06-01 201145.png',price:75,key:'p10',hasSound:true},{id:11,file:'Screenshot 2026-06-01 201541.png',price:110,key:'p11',hasSound:true},{id:12,file:'Screenshot 2026-06-01 201331.png',price:45,key:'p12',hasSound:true},{id:13,file:'Screenshot 2026-06-01 192848.png',price:130,key:'p13',hasSound:true},{id:14,file:'6.png',price:60,key:'p14',hasSound:true},{id:15,file:'Screenshot 2026-06-01 180321.png',price:25,key:'p15',hasSound:false}];
+        function handleImageError(img,fileName){if(!img.dataset.step)img.dataset.step="0";var step=parseInt(img.dataset.step);if(step===0){img.dataset.step="1";img.src='صور/'+fileName}else if(step===1){img.dataset.step="2";img.src=fileName}}
+        function tryAlternativeLogo(img){if(!img.dataset.triedAlt){img.dataset.triedAlt="true";img.src='mosiqati logo.png'}}
+        function setRating(key,val){var container=document.querySelector('.stars[data-product-key="'+key+'"]');if(!container)return;container.querySelectorAll('.star').forEach(function(s){if(parseInt(s.dataset.val)<=val)s.classList.add('active');else s.classList.remove('active')});container.dataset.currentRating=val}
+        function submitRating(key){var container=document.querySelector('.stars[data-product-key="'+key+'"]'),savedLang=localStorage.getItem('musiqati_lang')||'ar';if(!container||!container.dataset.currentRating){alert(savedLang==='en'?'Please select a star rating':'يرجى اختيار تقييم النجوم');return}alert(savedLang==='en'?'Thank you for your rating!':'شكراً لتقييمك!');container.querySelectorAll('.star').forEach(function(s){s.classList.remove('active')});delete container.dataset.currentRating}
+        function generateProductsGrid(){var container=document.getElementById('productsContainer'),savedLang=localStorage.getItem('musiqati_lang')||'ar';container.innerHTML='';productsData.forEach(function(p){var title=transData[savedLang][p.key+'T'],desc=transData[savedLang][p.key+'D'],btnText=transData[savedLang].addBtn,priceText=savedLang==='en'?'$'+p.price:p.price+' $',defaultPath='ملف العمل/صور/'+p.file;var card=document.createElement('div');card.classList.add('product-card');card.dataset.key=p.key;card.dataset.title=title.toLowerCase();card.dataset.desc=desc.toLowerCase();card.dataset.price=p.price;var ratingHTML='<div class="rating-container"><div class="stars" data-product-key="'+p.key+'">';for(var i=1;i<=3;i++){ratingHTML+='<span class="star" data-val="'+i+'" onclick="event.stopPropagation();setRating(\''+p.key+'\','+i+')">★</span>'}ratingHTML+='</div><button class="btn-submit-rating" onclick="event.stopPropagation();submitRating(\''+p.key+'\')">'+transData[savedLang].submitRating+'</button></div>';var soundBtn='';if(p.hasSound){soundBtn='<button class="btn-sound" onclick="event.stopPropagation();playSound(\''+p.key+'\',this);"><span class="sound-icon">🔊</span><span class="sound-text">'+transData[savedLang].listenSound+'</span></button>'}card.innerHTML='<img src="'+defaultPath+'" alt="'+title+'" class="p-image" onerror="handleImageError(this,\''+p.file+'\');"><h3>'+title+'</h3><p>'+desc+'</p><div class="p-price">'+priceText+'</div>'+ratingHTML+soundBtn+'<button class="btn-add" onclick="event.stopPropagation();addToCart(\''+p.key+'\','+p.price+',\''+p.file+'\')">'+btnText+'</button>';container.appendChild(card)})}
+        function handleSearch(){var savedLang=localStorage.getItem('musiqati_lang')||'ar',query=document.getElementById('searchInput').value.trim().toLowerCase(),clearBtn=document.getElementById('searchClear'),countEl=document.getElementById('searchResultsCount'),cards=document.querySelectorAll('.product-card');if(query.length>0)clearBtn.classList.add('visible');else clearBtn.classList.remove('visible');var visibleCount=0;cards.forEach(function(card){var match=card.dataset.title.includes(query)||card.dataset.desc.includes(query)||card.dataset.price.includes(query);if(match){card.classList.remove('hidden');visibleCount++}else{card.classList.add('hidden')}});var oldMsg=document.getElementById('noResultsMsg');if(oldMsg)oldMsg.remove();if(query.length>0){var noResText=savedLang==='en'?'Showing <span class="count-num">'+visibleCount+'</span> result'+(visibleCount!==1?'s':'')+' for "'+escapeHtml(document.getElementById('searchInput').value.trim())+'"':'عرض <span class="count-num">'+visibleCount+'</span> نتيجة للبحث عن "'+escapeHtml(document.getElementById('searchInput').value.trim())+'"';countEl.innerHTML=noResText;if(visibleCount===0){var msgDiv=document.createElement('div');msgDiv.classList.add('no-results-msg','visible');msgDiv.id='noResultsMsg';msgDiv.innerHTML='<span class="no-res-icon">🔎</span><span>'+(savedLang==='en'?'No instruments found matching your search.':'لم يتم العثور على آلات تطابق بحثك.')+'</span>';document.getElementById('productsContainer').appendChild(msgDiv)}}else{countEl.innerHTML=''}}
+        function clearSearch(){document.getElementById('searchInput').value='';document.getElementById('searchClear').classList.remove('visible');document.getElementById('searchResultsCount').innerHTML='';document.querySelectorAll('.product-card').forEach(function(card){card.classList.remove('hidden')});var oldMsg=document.getElementById('noResultsMsg');if(oldMsg)oldMsg.remove();document.getElementById('searchInput').focus()}
+        function escapeHtml(text){var div=document.createElement('div');div.textContent=text;return div.innerHTML}
+        function addToCart(key,price,file){var cart=JSON.parse(localStorage.getItem('musiqati_cart'))||[],savedLang=localStorage.getItem('musiqati_lang')||'ar',localizedName=transData[savedLang][key+'T'],defaultPath='ملف العمل/صور/'+file,existing=cart.find(function(item){return item.key===key});if(existing){existing.quantity+=1}else{cart.push({key:key,name:localizedName,price:price,imgPath:defaultPath,file:file,quantity:1})}localStorage.setItem('musiqati_cart',JSON.stringify(cart));renderCart()}
+        function removeFromCart(key){var cart=JSON.parse(localStorage.getItem('musiqati_cart'))||[],existing=cart.find(function(item){return item.key===key});if(existing){if(existing.quantity>1){existing.quantity-=1}else{cart=cart.filter(function(item){return item.key!==key})}}localStorage.setItem('musiqati_cart',JSON.stringify(cart));renderCart()}
+        function renderCart(){var cart=JSON.parse(localStorage.getItem('musiqati_cart'))||[],container=document.getElementById('cartItems'),totalEl=document.getElementById('cartTotal'),badgeEl=document.getElementById('cartBadge'),savedLang=localStorage.getItem('musiqati_lang')||'ar';container.innerHTML='';var total=0,totalItems=0;cart.forEach(function(item){total+=item.price*item.quantity;totalItems+=item.quantity;var itemEl=document.createElement('div');itemEl.classList.add('cart-item');var currentName=transData[savedLang][item.key+'T']||item.name,priceText=savedLang==='en'?'$'+(item.price*item.quantity):(item.price*item.quantity)+' $';itemEl.innerHTML='<div class="cart-item-info"><img src="'+item.imgPath+'" alt="'+currentName+'" class="cart-item-img" onerror="handleImageError(this,\''+item.file+'\');"><span>'+currentName+' (x'+item.quantity+')</span></div><div class="cart-item-ctrl"><span style="color:var(--accent);font-weight:bold;">'+priceText+'</span><button class="btn-remove" onclick="removeFromCart(\''+item.key+'\')" title="حذف">❌</button></div>';container.appendChild(itemEl)});totalEl.innerText=savedLang==='en'?'$'+total:total+' $';badgeEl.innerText=totalItems}
+        function checkout(){var cart=JSON.parse(localStorage.getItem('musiqati_cart'))||[],savedLang=localStorage.getItem('musiqati_lang')||'ar';if(cart.length===0){alert(savedLang==='en'?'Your cart is empty!':'سلتك فارغة حالياً!');return}var total=0;cart.forEach(function(item){total+=item.price*item.quantity});var priceText=savedLang==='en'?'$'+total:total+' $';document.getElementById('paySummaryAmount').innerText=priceText;document.getElementById('paySummaryAmount2').innerText=priceText;document.getElementById('paySummaryAmountWallet').innerText=priceText;document.getElementById('paymentForm').reset();document.getElementById('payFormView').style.display='block';document.getElementById('paySuccessView').classList.remove('visible');document.getElementById('payCloseBtn').style.display='block';document.getElementById('btnPaySubmit').disabled=false;document.getElementById('btnPaySubmit').classList.remove('loading');document.getElementById('walletInsufficient').classList.remove('visible');clearAllErrors();resetCardPreview();selectPayMethod('card');updateWalletBalanceUI();document.getElementById('paymentOverlay').classList.add('open');document.getElementById('cartSidebar').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open')}
+        function closePayment(){document.getElementById('paymentOverlay').classList.remove('open')}
+        function selectPayMethod(method){selectedPayMethod=method;var savedLang=localStorage.getItem('musiqati_lang')||'ar';document.querySelectorAll('.pay-method-btn').forEach(function(b){b.classList.remove('active')});document.querySelector('.pay-method-btn[data-method="'+method+'"]').classList.add('active');var cardSection=document.getElementById('cardDetailsSection'),walletSection=document.getElementById('walletDetailsSection'),submitText=document.getElementById('btnPayText'),secureNote=document.getElementById('paySecureNote'),codSummary=document.getElementById('codSummaryBox');cardSection.style.display='none';walletSection.style.display='none';codSummary.style.display='none';if(method==='cod'){codSummary.style.display='flex';submitText.innerText=transData[savedLang].confirmOrder;secureNote.querySelector('span').innerText=transData[savedLang].codNote}else if(method==='wallet'){walletSection.style.display='block';submitText.innerText=transData[savedLang].payFromWallet;secureNote.querySelector('span').innerText=transData[savedLang].walletSecureNote;updateWalletBalanceUI()}else{cardSection.style.display='block';submitText.innerText=transData[savedLang].btnPayText;secureNote.querySelector('span').innerText=transData[savedLang].paySecureNote}clearAllErrors();document.getElementById('walletInsufficient').classList.remove('visible')}
+        function formatCardNumber(input){var v=input.value.replace(/\D/g,'').substring(0,16);input.value=v.replace(/(.{4})/g,'$1 ').trim()}
+        function formatExpiry(input){var v=input.value.replace(/\D/g,'').substring(0,4);if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2);input.value=v}
+        function updateCardPreview(){var num=document.getElementById('inputCardNum').value,holder=document.getElementById('inputHolderName').value,exp=document.getElementById('inputExpiry').value,display='•••• •••• •••• ••••';if(num.length>0){var clean=num.replace(/\s/g,''),groups=[];for(var i=0;i<16;i+=4){var chunk=clean.substring(i,i+4);if(chunk.length>0){var masked='';for(var j=0;j<chunk.length;j++){if(i>=12)masked+=chunk[j];else masked+='•'}if(i===0&&clean.length<=4)masked=chunk.padEnd(4,'•');else if(i===0&&clean.length<=8)masked=chunk;else if(i===4&&clean.length<=8)masked=chunk.padEnd(4,'•');else if(i===4&&clean.length<=12)masked=chunk;else if(i===8&&clean.length<=12)masked=chunk.padEnd(4,'•');else if(i===8&&clean.length<=16)masked=chunk;groups.push(masked)}}display=groups.join(' ')}document.getElementById('cardNumDisplay').innerText=display;document.getElementById('cardHolderDisplay').innerText=holder.length>0?holder.toUpperCase():'YOUR NAME';document.getElementById('cardExpDisplay').innerText=exp.length>0?exp:'MM/YY'}
+        function resetCardPreview(){document.getElementById('cardNumDisplay').innerText='•••• •••• •••• ••••';document.getElementById('cardHolderDisplay').innerText='YOUR NAME';document.getElementById('cardExpDisplay').innerText='MM/YY'}
+        function clearAllErrors(){document.querySelectorAll('.field-error').forEach(function(el){el.classList.remove('visible');el.innerText=''});document.querySelectorAll('.pay-field input').forEach(function(el){el.classList.remove('error')})}
+        function showFieldError(inputId,errorId,message){document.getElementById(inputId).classList.add('error');var errEl=document.getElementById(errorId);errEl.innerText=message;errEl.classList.add('visible')}
+        function processPayment(e){e.preventDefault();clearAllErrors();var savedLang=localStorage.getItem('musiqati_lang')||'ar';if(selectedPayMethod==='cod'){showSuccessState(savedLang,true);return false}if(selectedPayMethod==='wallet'){var cart=JSON.parse(localStorage.getItem('musiqati_cart'))||[],total=0;cart.forEach(function(item){total+=item.price*item.quantity});var walletBalance=getWalletBalance();if(walletBalance<total){document.getElementById('walletInsufficient').classList.add('visible');return false}var newBalance=walletBalance-total;localStorage.setItem('musiqati_wallet_balance',newBalance.toFixed(2));updateWalletBalanceUI();showSuccessState(savedLang,false,true);return false}var cardNum=document.getElementById('inputCardNum').value.replace(/\s/g,''),holderName=document.getElementById('inputHolderName').value.trim(),expiry=document.getElementById('inputExpiry').value.trim(),cvv=document.getElementById('inputCvv').value.trim(),valid=true;if(cardNum.length!==16){showFieldError('inputCardNum','errCardNum',transData[savedLang].errCardNum);valid=false}if(holderName.length<3){showFieldError('inputHolderName','errHolderName',transData[savedLang].errHolderName);valid=false}if(!/^\d{2}\/\d{2}$/.test(expiry)){showFieldError('inputExpiry','errExpiry',transData[savedLang].errExpiry);valid=false}else{var parts=expiry.split('/'),month=parseInt(parts[0]);if(month<1||month>12){showFieldError('inputExpiry','errExpiry',transData[savedLang].errInvalidMonth);valid=false}}if(cvv.length!==3){showFieldError('inputCvv','errCvv',transData[savedLang].errCvv);valid=false}if(!valid)return false;showSuccessState(savedLang,false,false);return false}
+        function showSuccessState(savedLang,isCod,isWallet){var btn=document.getElementById('btnPaySubmit');btn.disabled=true;btn.classList.add('loading');setTimeout(function(){btn.classList.remove('loading');btn.disabled=false;document.getElementById('payFormView').style.display='none';document.getElementById('payCloseBtn').style.display='none';document.getElementById('paySuccessView').classList.add('visible');if(isWallet){document.getElementById('successTitle').innerText=transData[savedLang].successTitleWallet;document.getElementById('successDesc').innerHTML=transData[savedLang].successDescWallet}else if(isCod){document.getElementById('successTitle').innerText=transData[savedLang].successTitleCod;document.getElementById('successDesc').innerHTML=transData[savedLang].successDescCod}else{document.getElementById('successTitle').innerText=transData[savedLang].successTitle;document.getElementById('successDesc').innerHTML=transData[savedLang].successDesc}document.getElementById('successOrderId').innerText='ORD-'+Math.random().toString(36).substring(2,8).toUpperCase();var cart=JSON.parse(localStorage.getItem('musiqati_cart'))||[],totalItems=0;cart.forEach(function(item){totalItems+=item.quantity});var rewardAmount=totalItems*5,currentBalance=getWalletBalance(),newBalance=currentBalance+rewardAmount;localStorage.setItem('musiqati_wallet_balance',newBalance.toFixed(2));updateWalletBalanceUI();var rewardText=savedLang==='en'?'$'+rewardAmount:rewardAmount+' $',currentDesc=document.getElementById('successDesc').innerHTML;document.getElementById('successDesc').innerHTML=currentDesc+'<br><br>'+(savedLang==='en'?'🎉 Reward: '+rewardText+' added to your wallet!':'🎉 مكافأة: تم إضافة '+rewardText+' لمحفظتك!');localStorage.removeItem('musiqati_cart');renderCart()},1500)}
+        function finishPayment(){document.getElementById('paymentOverlay').classList.remove('open')}
+        var transData={en:{dir:'ltr',lang:'en',title:'Musiqati | Store',addBtn:'Add to Cart 🛒',searchPh:'Search for an instrument...',home:'Home',shop:'Store',gifts:'Gifts',offers:'Special Offers',game:'Entertainment',about:'About Us',contact:'Contact',hT:'Musical Instruments <span class="hl">Store</span> 🏪',hD:'Browse our outstanding collection of authentic high-quality instruments',cT:'Shopping Cart 🛒',cL:'Total Price:',cB:'Checkout Now',footer:'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com',methodCard:'Credit Card',methodWallet:'Wallet',methodCod:'Cash on Delivery',payFormTitle:'Secure Payment Details',paySummaryLabel:'Amount Due:',btnPayText:'Pay Now',payFromWallet:'Pay from Wallet',paySecureNote:'Fully encrypted and secure transaction',walletSecureNote:'Secure wallet payment',codNote:'You will pay when the order is delivered',confirmOrder:'Confirm Order',labelCardNum:'Card Number',labelHolderName:'Cardholder Name',labelExpiry:'Expiry Date',errCardNum:'Please enter a valid 16-digit card number',errHolderName:'Please enter the cardholder name',errExpiry:'Enter expiry in MM/YY format',errInvalidMonth:'Invalid month',errCvv:'Enter a 3-digit CVV',successTitle:'Payment Successful!',successDesc:'Thank you for trusting Musiqati<br>Your order will be delivered soon',successTitleCod:'Order Confirmed!',successDescCod:'Your order has been placed successfully<br>Please prepare the exact amount upon delivery',successTitleWallet:'Wallet Payment Successful!',successDescWallet:'Payment completed from your wallet<br>Your order will be delivered soon',btnDone:'Done',listenSound:'Listen',stopSound:'Stop',submitRating:'Rate',walletBalanceLabel:'Wallet Balance',walletModalTitle:'Add Wallet Balance',walletAddBtn:'+ Add Balance',btnWalletAdd:'Add Balance',p1T:'Classical Wooden Guitar',p1D:'Pure acoustic guitar excellent for beginners and pros.',p2T:'Smart Electronic Piano',p2D:'Professional keyboard features 88 interactive keys.',p3T:'Complete Drums Set',p3D:'Full percussion drum kit with steel stands.',p4T:'Classic Luxury Violin',p4D:'Handcrafted wooden violin with excellent resonant sound.',p5T:'Golden Brass Trumpet',p5D:'High-quality trumpet for jazz and classic bands.',p7T:'Traditional Banjo',p7D:'Country style string instrument for unique melodies.',p8T:'Classic Wooden Ukulele',p8D:'Small four-stringed guitar with a bright, warm sound.',p9T:'Professional Accordion',p9D:'Traditional accordion with rich air-flow bellows.',p10T:'Studio Microphone',p10D:'High-definition condenser mic for perfect vocals.',p11T:'Monitoring Headphones',p11D:'Studio closed-back headphones for sound tracking.',p12T:'Acoustic Megaphone',p12D:'Loud voice amplifier with clear transmission.',p13T:'African Djembe Drum',p13D:'Handcrafted leather drum for raw rhythmic beats.',p14T:'Silver Metal Flute',p14D:'Elegant 16-key flute for classical orchestral symphonies.',p15T:'Sheet Music Stand',p15D:'Adjustable folding metal stand for music notes.'},ar:{dir:'rtl',lang:'ar',title:'Musiqati | المتجر',addBtn:'إضافة للسلة 🛒',searchPh:'ابحث عن آلة موسيقية...',home:'الرئيسية',shop:'المتجر',gifts:'الهدايا',offers:'العروض الخاصة',game:'التسلية',about:'من نحن',contact:'تواصل معنا',hT:'متجر <span class="hl">الآلات الموسيقية</span> 🏪',hD:'تصفح تشكيلتنا المميزة من الآلات الموسيقية الأصلية بأعلى جودة',cT:'سلة المشتريات 🛒',cL:'المجموع الاجمالي:',cB:'إتمام الطلب الآن',footer:'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com',methodCard:'بطاقة ائتمان',methodWallet:'محفظة',methodCod:'الدفع عند الاستلام',payFormTitle:'بيانات الدفع الآمن',paySummaryLabel:'المبلغ المطلوب:',btnPayText:'ادفع الآن',payFromWallet:'الدفع من المحفظة',paySecureNote:'معاملة مشفرة وآمنة بالكامل',walletSecureNote:'دفع آمن من المحفظة',codNote:'سيتم الدفع نقداً عند استلام الطلب',confirmOrder:'تأكيد الطلب',labelCardNum:'رقم البطاقة',labelHolderName:'اسم حامل البطاقة',labelExpiry:'تاريخ الانتهاء',errCardNum:'يرجى إدخال رقم بطاقة مكون من 16 رقم',errHolderName:'يرجى إدخال اسم حامل البطاقة',errExpiry:'أدخل التاريخ بصيغة MM/YY',errInvalidMonth:'شهر غير صالح',errCvv:'أدخل 3 أرقام CVV',successTitle:'تم الدفع بنجاح!',successDesc:'شكراً لك على ثقتك بـ Musiqati<br>سيتم توصيل طلبك في أقرب وقت',successTitleCod:'تم تأكيد الطلب بنجاح!',successDescCod:'تم تسجيل طلبك بنجاح<br>يرجى تجهيز المبلغ النقدي عند التوصيل',successTitleWallet:'تم الدفع من المحفظة بنجاح!',successDescWallet:'تم خصم المبلغ من محفظتك بنجاح<br>سيتم توصيل طلبك في أقرب وقت',btnDone:'تمام',listenSound:'استمع للصوت',stopSound:'إيقاف',submitRating:'تقييم',walletBalanceLabel:'رصيد المحفظة',walletModalTitle:'إضافة رصيد للمحفظة',walletAddBtn:'+ إضافة رصيد',btnWalletAdd:'إضافة الرصيد',p1T:'جيتار كلاسيكي خشبي',p1D:'جيتار صوتي نقي ممتاز للمبتدئين والمحترفين.',p2T:'بيانو إلكتروني ذكي',p2D:'كيبورد احترافي يحتوي على 88 مفتاحا تفاعليا متميزا.',p3T:'طقم جيمبي افريقي',p3D:'مجموعة طبول إيقاعية كاملة مكونة من ثلاث قطع.',p4T:'كمان كلاسيكي فاخر',p4D:'كمان خشبي مصنوع يدويا يعطي صوتا رنانا.',p5T:'ترامبيت نحاسي ذهبي',p5D:'الة نفخ نحاسية عالية الجودة لفرق الجاز والكلاسيك.',p7T:'آلة البانجو التقليدية',p7D:'الة وترية كلاسيكية ممتازة لعزف موسيقى الكانتري.',p8T:'يوكيليلي خشبي لطيف',p8D:'جيتار صغير بأربعة أوتار يعطي نغمات مبهجة وخفيفة.',p9T:'آلة الأكورديون',p9D:'أكورديون كلاسيكي بـ 17 مفتاحا مع منفاخ هواء غني.',p10T:'مايك استوديو احترافي',p10D:'ميكروفون مكثف نقي جدا لتسجيل الأصوات بدقة عالية.',p11T:'سماعات هندسة صوتية',p11D:'سماعات رأس مغلقة مخصصة للموزعين وهندسة الصوت.',p12T:'مكبر صوت يدوي',p12D:'مكبر صوت محمول وقوي لتوجيه وهتاف المجموعات.',p13T:'طبلة جيمبي الأفريقية',p13D:'طبلة ملونة برسم يدوي لإيقاعات قوية ونقية.',p14T:'ناي معدني فضي (فلوت)',p14D:'الة فلوت أنيقة بـ 16 ثقبا للعزف.',p15T:'حامل نوتة موسيقية',p15D:'حامل معدني قابل للطي وتعديل الارتفاع لقراءة النوتات.'}};
+        function applyLanguage(){var savedLang=localStorage.getItem('musiqati_lang')||'ar',data=transData[savedLang];document.documentElement.dir=data.dir;document.documentElement.lang=data.lang;document.getElementById('page-title').innerText=data.title;document.getElementById('lnk-home').innerText=data.home;document.getElementById('lnk-shop').innerText=data.shop;document.getElementById('lnk-gifts').innerText=data.gifts;document.getElementById('lnk-offers').innerText=data.offers;document.getElementById('lnk-game').innerText=data.game;document.getElementById('lnk-about').innerText=data.about;document.getElementById('lnk-contact').innerText=data.contact;document.getElementById('hdr-title').innerHTML=data.hT;document.getElementById('hdr-desc').innerText=data.hD;document.getElementById('searchInput').placeholder=data.searchPh;document.getElementById('cart-title').innerText=data.cT;document.getElementById('txt-total-label').innerText=data.cL;document.getElementById('btn-checkout').innerText=data.cB;document.getElementById('cartSidebar').style.textAlign=savedLang==='en'?'left':'right';document.getElementById('footer-text').innerHTML=data.footer;document.getElementById('txtMethodCard').innerText=data.methodCard;document.getElementById('txtMethodWallet').innerText=data.methodWallet;document.getElementById('txtMethodCod').innerText=data.methodCod;document.getElementById('payFormTitle').innerText=data.payFormTitle;document.getElementById('paySummaryLabel').innerText=data.paySummaryLabel;document.getElementById('paySummaryLabel2').innerText=data.paySummaryLabel;document.getElementById('paySummaryLabelWallet').innerText=data.paySummaryLabel;document.getElementById('labelCardNum').innerText=data.labelCardNum;document.getElementById('labelHolderName').innerText=data.labelHolderName;document.getElementById('labelExpiry').innerText=data.labelExpiry;document.getElementById('btnPayText').innerText=data.btnPayText;document.getElementById('btnDone').innerText=data.btnDone;document.getElementById('successTitle').innerText=data.successTitle;document.getElementById('successDesc').innerHTML=data.successDesc;document.getElementById('walletBalanceLabel').innerText=data.walletBalanceLabel;document.getElementById('walletFormTitle').innerText=data.payFromWallet;document.getElementById('walletAddBtn').innerText=data.walletAddBtn;document.getElementById('walletModalTitle').innerText=data.walletModalTitle;document.getElementById('btnWalletAdd').innerText=data.btnWalletAdd;updateWalletBalanceUI();generateProductsGrid();renderCart()}
+        window.onload=applyLanguage;
+    </script>
+</body>
+</html>

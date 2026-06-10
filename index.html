@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | الرئيسية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --header: rgba(15, 23, 42, 0.92);
+            --text: #fff;
+            --sub: #94a3b8;
+            --accent: #d6b37a;
+            --glow: rgba(214, 179, 122, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --base-font-size: 16px;
+        }
+        body.light-mode {
+            --bg: #faf6ee;
+            --card: #fff;
+            --header: rgba(250, 246, 238, 0.92);
+            --text: #1a1a2e;
+            --sub: #64748b;
+            --accent: #b45309;
+            --glow: rgba(180, 83, 9, 0.15);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        html { scroll-behavior: smooth; font-size: var(--base-font-size); }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.4s, color 0.4s; position: relative; }
+        .welcome-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 99999; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: opacity 0.7s ease, visibility 0.7s ease; }
+        .welcome-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .welcome-step { text-align: center; display: none; max-width: 450px; width: 90%; }
+        .welcome-step.active-step { display: block; animation: stepFadeIn 0.6s ease; }
+        @keyframes stepFadeIn { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        .welcome-logo { width: 130px; height: 130px; margin: 0 auto 28px; border-radius: 28px; background: var(--card); padding: 14px; box-shadow: 0 10px 40px var(--glow); border: 2px solid var(--border); }
+        .w-logo-img { width: 100%; height: 100%; object-fit: contain; }
+        .welcome-step h1 { font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+        .welcome-step p { color: var(--sub); font-size: 1.05rem; margin-bottom: 28px; line-height: 1.8; }
+        .name-input-wrap { position: relative; width: 100%; max-width: 380px; margin: 0 auto 20px; }
+        .name-input { width: 100%; padding: 16px 20px; font-size: 1.125rem; font-family: 'Cairo', sans-serif; font-weight: 600; background: var(--card); color: var(--text); border: 2px solid var(--border); border-radius: 16px; outline: none; transition: 0.3s; text-align: center; direction: rtl; }
+        .name-input::placeholder { color: var(--sub); opacity: 0.6; }
+        .name-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+        .name-input.shake { animation: inputShake 0.5s ease; border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+        @keyframes inputShake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-8px); } 30% { transform: translateX(8px); } 45% { transform: translateX(-6px); } 60% { transform: translateX(6px); } 75% { transform: translateX(-3px); } 90% { transform: translateX(3px); } }
+        .name-error { color: #ef4444; font-size: 0.875rem; font-weight: 600; margin-bottom: 16px; min-height: 22px; transition: 0.3s; }
+        .btn-welcome { background: linear-gradient(135deg, var(--accent), #e8c98a); color: #0f172a; border: none; padding: 16px 50px; font-size: 1.125rem; font-weight: 800; border-radius: 16px; cursor: pointer; font-family: 'Cairo', sans-serif; box-shadow: 0 8px 30px var(--glow); transition: 0.3s; }
+        .btn-welcome:hover { transform: translateY(-3px); box-shadow: 0 12px 40px var(--glow); }
+        .btn-welcome:active { transform: translateY(-1px); }
+        .greet-box { width: 90%; max-width: 700px; margin: 140px auto 60px; background: linear-gradient(135deg, rgba(214, 179, 122, 0.12), rgba(214, 179, 122, 0.04)); border: 1px solid rgba(214, 179, 122, 0.25); border-radius: 24px; padding: 40px 30px; text-align: center; position: relative; overflow: hidden; box-shadow: var(--shadow); display: none; }
+        .greet-box.visible { display: block; animation: greetBoxIn 0.8s ease; }
+        @keyframes greetBoxIn { 0% { transform: translateY(-30px) scale(0.95); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+        .greet-box-hand { font-size: 3.5rem; display: inline-block; animation: waveHand 1s ease-in-out infinite; transform-origin: 70% 70%; margin-bottom: 8px; filter: drop-shadow(0 4px 12px rgba(214, 179, 122, 0.4)); }
+        @keyframes waveHand { 0% { transform: rotate(0deg) translateX(0); } 15% { transform: rotate(20deg) translateX(12px); } 30% { transform: rotate(-15deg) translateX(-12px); } 45% { transform: rotate(18deg) translateX(10px); } 60% { transform: rotate(-12deg) translateX(-10px); } 75% { transform: rotate(10deg) translateX(6px); } 100% { transform: rotate(0deg) translateX(0); } }
+        .greet-box-name { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; animation: greetNameGlow 2s ease-in-out infinite alternate; }
+        @keyframes greetNameGlow { 0% { text-shadow: 0 2px 15px var(--glow); } 100% { text-shadow: 0 2px 30px var(--glow), 0 0 50px var(--glow); } }
+        .greet-box-sub { color: var(--sub); font-size: 1rem; line-height: 1.8; }
+        .greet-box-particles { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
+        .g-particle { position: absolute; border-radius: 50%; opacity: 0.3; animation: gParticleFloat var(--pdur) ease-in-out infinite; }
+        @keyframes gParticleFloat { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; } 25% { transform: translate(var(--px1), var(--py1)) scale(1.3); opacity: 0.5; } 50% { transform: translate(var(--px2), var(--py2)) scale(0.8); opacity: 0.3; } 75% { transform: translate(var(--px3), var(--py3)) scale(1.1); opacity: 0.4; } }
+        header { position: fixed; width: 100%; top: 0; z-index: 9999; background: var(--header); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); min-height: 110px; display: flex; align-items: center; }
+        nav { width: 90%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 0; position: relative; z-index: 10; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; z-index: 10; position: relative; }
+        .logo-img { width: 85px; height: 85px; max-height: 85px; object-fit: contain; border-radius: 12px; transition: 0.3s; display: block; }
+        .logo:hover .logo-img { transform: scale(1.05); }
+        .logo-text { font-size: 1.625rem; font-weight: 800; color: var(--accent); }
+        .nav-links { display: flex; gap: 4px; list-style: none; align-items: center; z-index: 10; position: relative; }
+        .nav-links li a { text-decoration: none; color: var(--sub); padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.875rem; transition: 0.3s; display: block; z-index: 10; position: relative; white-space: nowrap; }
+        .nav-links li a:hover, .nav-links li a.active { color: var(--accent); background: var(--glow); }
+        .nav-ctrl { display: flex; align-items: center; gap: 8px; z-index: 10; position: relative; }
+        .user-menu { position: relative; display: none; }
+        .user-menu-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.938rem; font-family: 'Cairo', sans-serif; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .user-menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .user-menu-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+        .user-dropdown { position: absolute; top: 50px; left: 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); min-width: 200px; display: none; z-index: 100; overflow: hidden; }
+        .user-dropdown.show { display: block; animation: dropDown 0.3s ease; }
+        @keyframes dropDown { 0% { transform: translateY(-10px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        .user-dropdown-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+        .user-dropdown-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+        .user-dropdown-info { flex: 1; }
+        .user-dropdown-name { font-weight: 700; font-size: 0.875rem; color: var(--text); }
+        .user-dropdown-email { font-size: 0.75rem; color: var(--sub); }
+        .user-dropdown-item { padding: 10px 16px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 0.875rem; transition: 0.2s; cursor: pointer; border: none; background: none; width: 100%; text-align: right; font-family: 'Cairo', sans-serif; }
+        .user-dropdown-item:hover { background: var(--glow); color: var(--accent); }
+        .user-dropdown-item.logout { color: #ef4444; border-top: 1px solid var(--border); }
+        .user-dropdown-item.logout:hover { background: rgba(239, 68, 68, 0.1); }
+        .settings-menu { position: relative; }
+        .settings-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.938rem; font-family: 'Cairo', sans-serif; transition: 0.3s; display: flex; align-items: center; gap: 6px; }
+        .settings-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .settings-dropdown { position: absolute; top: 50px; left: 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); min-width: 220px; display: none; z-index: 100; overflow: hidden; }
+        .settings-dropdown.show { display: block; animation: dropDown 0.3s ease; }
+        .settings-dropdown-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.938rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+        .settings-item { padding: 10px 16px; color: var(--text); text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.875rem; transition: 0.2s; cursor: pointer; border: none; background: none; width: 100%; text-align: right; font-family: 'Cairo', sans-serif; border-bottom: 1px solid var(--border); }
+        .settings-item:last-child { border-bottom: none; }
+        .settings-item:hover { background: var(--glow); color: var(--accent); }
+        .settings-item-left { display: flex; align-items: center; gap: 8px; }
+        .settings-item-icon { font-size: 1.1rem; }
+        .settings-actions { display: flex; gap: 6px; }
+        .settings-action-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.875rem; font-family: 'Cairo', sans-serif; transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+        .settings-action-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+        .read-btn-inline { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.8rem; font-family: 'Cairo', sans-serif; transition: 0.2s; }
+        .read-btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+        .read-btn-inline.active { background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(46, 204, 113, 0.1)); border-color: #2ecc71; color: #2ecc71; }
+        body.read-mode-on a, body.read-mode-on button, body.read-mode-on .quick-card, body.read-mode-on .why-card, body.read-mode-on .btn-p, body.read-mode-on .btn-s { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🔊%3C/text%3E%3C/svg%3E") 4 4, pointer; }
+        body.read-mode-on .settings-btn, body.read-mode-on .settings-item, body.read-mode-on .settings-action-btn, body.read-mode-on .read-btn-inline, body.read-mode-on .user-menu-btn, body.read-mode-on .user-dropdown-item { cursor: pointer; }
+        .read-highlight { outline: 2px solid #2ecc71 !important; outline-offset: 3px !important; border-radius: 12px; transition: outline 0.2s, outline-offset 0.2s; }
+        .read-toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--card); border: 1px solid #2ecc71; color: #2ecc71; padding: 12px 28px; border-radius: 14px; font-size: 0.9rem; font-weight: 700; z-index: 99998; box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2); transition: transform 0.4s ease; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .read-toast.visible { transform: translateX(-50%) translateY(0); }
+        main { position: relative; z-index: 1; }
+        .hero { min-height: 80vh; display: flex; justify-content: center; align-items: center; text-align: center; padding: 180px 20px 60px; }
+        .hero-content { max-width: 750px; }
+        .hero-badge { display: inline-block; background: var(--glow); color: var(--accent); padding: 6px 20px; border-radius: 50px; font-size: 0.875rem; font-weight: 700; margin-bottom: 24px; border: 1px solid rgba(214, 179, 122, 0.3); }
+        .hero-content h1 { font-size: 3.25rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+        .hero-content h1 .hl { color: var(--accent); }
+        .hero-content p { font-size: 1.125rem; color: var(--sub); line-height: 1.9; margin-bottom: 36px; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-p { background: linear-gradient(135deg, var(--accent), #e8c98a); color: #0f172a; border: none; padding: 14px 36px; font-size: 1.063rem; font-weight: 700; border-radius: 14px; cursor: pointer; font-family: 'Cairo', sans-serif; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 20px var(--glow); }
+        .btn-p:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--glow); }
+        .btn-s { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 14px 36px; font-size: 1.063rem; font-weight: 700; border-radius: 14px; cursor: pointer; font-family: 'Cairo', sans-serif; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-s:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+        .quick-sec { width: 90%; max-width: 1200px; margin: 0 auto 80px; }
+        .quick-sec>h2 { text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 50px; }
+        .quick-sec>h2 .hl { color: var(--accent); }
+        .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .quick-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 36px 28px; text-align: center; box-shadow: var(--shadow); transition: 0.4s; text-decoration: none; color: var(--text); position: relative; overflow: hidden; display: block; }
+        .quick-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: 0.4s; }
+        .quick-card:hover::before { opacity: 1; }
+        .quick-card:hover { transform: translateY(-6px); border-color: rgba(214, 179, 122, 0.3); }
+        .q-icon { width: 80px; height: 80px; background: var(--glow); border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 2.375rem; margin: 0 auto 20px; transition: 0.3s; }
+        .quick-card:hover .q-icon { transform: scale(1.1); }
+        .quick-card h3 { font-size: 1.313rem; font-weight: 700; margin-bottom: 10px; }
+        .quick-card p { color: var(--sub); line-height: 1.7; font-size: 0.875rem; }
+        .quick-card .arr { color: var(--accent); font-size: 1.25rem; margin-top: 14px; display: block; transition: 0.3s; }
+        html[dir="rtl"] .quick-card:hover .arr { transform: translateX(-6px); }
+        html[dir="ltr"] .quick-card:hover .arr { transform: translateX(6px); }
+        .why-sec { width: 90%; max-width: 1200px; margin: 0 auto 80px; }
+        .why-sec>h2 { text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 50px; }
+        .why-sec>h2 .hl { color: var(--accent); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+        .why-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 36px 28px; text-align: center; box-shadow: var(--shadow); transition: 0.4s; position: relative; overflow: hidden; }
+        .why-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: 0.4s; }
+        .why-card:hover::before { opacity: 1; }
+        .why-card:hover { transform: translateY(-6px); border-color: rgba(214, 179, 122, 0.3); }
+        .w-icon { width: 72px; height: 72px; background: var(--glow); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.125rem; margin: 0 auto 22px; transition: 0.3s; }
+        .why-card:hover .w-icon { transform: scale(1.1); }
+        .why-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+        .why-card p { color: var(--sub); line-height: 1.8; font-size: 0.938rem; }
+        .location-sec { width: 90%; max-width: 900px; margin: 0 auto 80px; background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 40px; box-shadow: var(--shadow); text-align: center; }
+        .location-sec h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
+        .location-sec>p { color: var(--sub); font-size: 1rem; margin-bottom: 28px; line-height: 1.8; }
+        .location-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .loc-item { padding: 20px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border); }
+        .loc-item .loc-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        .loc-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+        .loc-item p { color: var(--sub); font-size: 0.875rem; }
+        .cta-sec { width: 90%; max-width: 800px; margin: 0 auto 80px; background: linear-gradient(135deg, rgba(214, 179, 122, 0.15), rgba(214, 179, 122, 0.05)); border: 1px solid rgba(214, 179, 122, 0.25); border-radius: 28px; padding: 60px 40px; text-align: center; }
+        .cta-sec h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 16px; }
+        .cta-sec p { color: var(--sub); font-size: 1.063rem; margin-bottom: 30px; line-height: 1.8; }
+        footer { background: var(--card); padding: 30px; text-align: center; color: var(--sub); border-top: 1px solid var(--border); font-size: 0.938rem; position: relative; z-index: 1; }
+        footer strong { color: var(--accent); }
+        .spam-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; overflow: hidden; }
+        .flying-note { position: absolute; bottom: -50px; font-size: 24px; color: var(--accent); opacity: 0.7; animation: flyUp var(--duration) linear forwards; user-select: none; }
+        @keyframes flyUp { 0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { transform: translateY(-105vh) translateX(var(--drift)) rotate(var(--rot)); opacity: 0; } }
+        @media(max-width: 768px) {
+            header { min-height: auto; padding: 15px 0; }
+            .hero-content h1 { font-size: 2.125rem; }
+            .hero { padding-top: 220px; min-height: auto; padding-bottom: 40px; }
+            nav { flex-wrap: wrap; gap: 15px; justify-content: center; }
+            .logo-img { width: 65px; height: 65px; }
+            .nav-links { gap: 2px; flex-wrap: wrap; justify-content: center; }
+            .nav-links li a { padding: 6px 10px; font-size: 0.75rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .cta-sec { padding: 40px 24px; }
+            .greet-box { margin-top: 120px; padding: 30px 20px; }
+            .greet-box-hand { font-size: 2.8rem; }
+            .greet-box-name { font-size: 1.7rem; }
+            .user-dropdown, .settings-dropdown { left: auto; right: 0; }
+        }
+        @media(max-width: 600px) {
+            .logo-img { width: 60px; height: 60px; }
+            .logo-text { font-size: 1.3rem; }
+            .nav-links li a { padding: 6px 8px; font-size: 0.8rem; }
+            .nav-ctrl { gap: 6px; }
+            .settings-btn, .user-menu-btn { padding: 6px 10px; font-size: 0.8rem; }
+            .hero-content h1 { font-size: 1.8rem; }
+            .hero-content p { font-size: 1rem; }
+            .quick-sec>h2, .why-sec>h2 { font-size: 1.6rem; margin-bottom: 35px; }
+            .quick-card, .why-card { padding: 24px 18px; border-radius: 18px; }
+            .q-icon { width: 65px; height: 65px; font-size: 2rem; border-radius: 18px; }
+            .w-icon { width: 60px; height: 60px; font-size: 1.8rem; border-radius: 16px; }
+            .location-sec { padding: 24px; }
+            .cta-sec { padding: 30px 20px; }
+            .cta-sec h2 { font-size: 1.4rem; }
+            footer { padding: 20px 15px; font-size: 0.85rem; }
+            .welcome-logo { width: 100px; height: 100px; border-radius: 22px; padding: 12px; }
+            .welcome-step h1 { font-size: 1.5rem; }
+            .welcome-step p { font-size: 0.95rem; }
+            .name-input { padding: 14px 20px; font-size: 1rem; }
+            .btn-welcome { padding: 14px 36px; font-size: 1rem; }
+            .read-toast { font-size: 0.8rem; padding: 10px 20px; }
+            .greet-box { margin-top: 100px; padding: 24px 16px; }
+            .greet-box-hand { font-size: 2.2rem; }
+            .greet-box-name { font-size: 1.4rem; }
+            .greet-box-sub { font-size: 0.9rem; }
+            .user-menu-btn { padding: 6px 10px; font-size: 0.8rem; }
+            .user-menu-avatar { width: 24px; height: 24px; }
+            .settings-dropdown { min-width: 200px; }
+        }
+        @media(max-width: 380px) {
+            .logo-text { font-size: 1.1rem; }
+            .nav-links li a { padding: 5px 6px; font-size: 0.75rem; }
+            .hero-content h1 { font-size: 1.5rem; }
+            .btn-p, .btn-s { padding: 12px 24px; font-size: 0.95rem; }
+            .welcome-logo { width: 85px; height: 85px; border-radius: 18px; padding: 10px; }
+            .welcome-step h1 { font-size: 1.3rem; }
+            .btn-welcome { padding: 12px 28px; font-size: 0.95rem; }
+            .name-input { font-size: 0.95rem; padding: 12px 16px; }
+            .greet-box-name { font-size: 1.2rem; }
+            .user-menu-btn { padding: 5px 8px; font-size: 0.75rem; }
+            .settings-btn { padding: 5px 8px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-step active-step" id="stepLogin">
+            <div class="welcome-logo">
+                <img src="logo.png" alt="Musiqati Logo" class="w-logo-img" onerror="this.src='mosiqati logo.png';">
+            </div>
+            <h1 id="step-login-title">مرحباً بك في موسيقاتي 🎵</h1>
+            <p id="step-login-desc">أدخل اسمك لنرحب بك بشكل شخصي</p>
+            <div class="name-input-wrap">
+                <input type="text" class="name-input" id="nameInput" placeholder="اكتب اسمك هنا..." maxlength="30" autocomplete="off">
+            </div>
+            <div class="name-error" id="nameError"></div>
+            <button class="btn-welcome" id="btnSubmitName" onclick="submitName()">ادخل الآن ✨</button>
+        </div>
+    </div>
+
+    <div class="read-toast" id="readToast">🔊 <span id="readToastText">اضغط مرة ثانية للانتقال</span></div>
+
+    <div class="spam-container" id="spamContainer"></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Musiqati Logo" class="logo-img" onerror="this.src='mosiqati logo.png'; this.onerror=function(){this.src='logo.png.png';};">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" id="lnk-game">التسلية</a></li>
+                <li><a href="about.html" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-ctrl">
+                <div class="user-menu" id="userMenu">
+                    <button class="user-menu-btn" id="userMenuBtn" onclick="toggleUserDropdown()">
+                        <img src="" alt="User" class="user-menu-avatar" id="userMenuAvatar">
+                        <span id="userMenuName">المستخدم</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <img src="" alt="User" class="user-dropdown-avatar" id="userDropdownAvatar">
+                            <div class="user-dropdown-info">
+                                <div class="user-dropdown-name" id="userDropdownName">المستخدم</div>
+                                <div class="user-dropdown-email" id="userDropdownEmail"></div>
+                            </div>
+                        </div>
+                        <button class="user-dropdown-item logout" id="btn-logout" onclick="logout()">
+                            <span>🚪</span>
+                            <span id="logout-text">تسجيل الخروج</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="settings-menu" id="settingsMenu">
+                    <button class="settings-btn" id="settingsBtn" onclick="toggleSettingsDropdown()">
+                        <span>⚙️</span>
+                        <span id="settings-text">الإعدادات</span>
+                    </button>
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <div class="settings-dropdown-header">
+                            <span>⚙️</span>
+                            <span id="settings-header-text">الإعدادات</span>
+                        </div>
+                        <button class="settings-item" id="settings-lang" onclick="toggleLang()">
+                            <div class="settings-item-left">
+                                <span class="settings-item-icon">🌐</span>
+                                <span id="lang-text">اللغة: العربية</span>
+                            </div>
+                            <span id="lang-action">English</span>
+                        </button>
+                        <div class="settings-item">
+                            <div class="settings-item-left">
+                                <span class="settings-item-icon">🔤</span>
+                                <span id="font-text">حجم الخط</span>
+                            </div>
+                            <div class="settings-actions">
+                                <button class="settings-action-btn" onclick="changeFontSize(1)" title="تكبير">A+</button>
+                                <button class="settings-action-btn" onclick="changeFontSize(-1)" title="تصغير">A-</button>
+                            </div>
+                        </div>
+                        <button class="settings-item" id="settings-theme" onclick="toggleTheme()">
+                            <div class="settings-item-left">
+                                <span class="settings-item-icon">🌓</span>
+                                <span id="theme-text">الوضع: داكن</span>
+                            </div>
+                            <span id="theme-action">فاتح</span>
+                        </button>
+                        <div class="settings-item" id="settings-read">
+                            <div class="settings-item-left">
+                                <span class="settings-item-icon">📖</span>
+                                <span id="read-text">وضع القراءة</span>
+                            </div>
+                            <button class="read-btn-inline" id="readBtnInline" onclick="toggleReadMode()"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="greet-box" id="greetBox">
+            <div class="greet-box-particles" id="greetParticles"></div>
+            <div class="greet-box-hand">👋</div>
+            <div class="greet-box-name" id="greetBoxName">مرحباً، أحمد!</div>
+            <p class="greet-box-sub" id="greetBoxSub">أهلاً وسهلاً بك في موسيقاتي 🎶</p>
+        </div>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge" id="hero-badge">🎶 منصة عربية موسيقية متكاملة</div>
+                <h1 id="hero-title">اعزف أنغامك مع <span class="hl">Musiqati</span></h1>
+                <p id="hero-desc">منصة عربية شاملة تجمع بين بيع الآلات الموسيقية الأصلية والهدايا المميزة والعروض الحصرية. اكتشف عالم الموسيقى مع أفضل الأسعار.</p>
+                <div class="hero-buttons">
+                    <a href="store.html" class="btn-p" id="btn-shop-now">تسوّق الآن 🛒</a>
+                    <a href="kides.html" class="btn-s" id="btn-play-game">اختبر معلوماتك الموسيقية 🎮</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-sec">
+            <h2 id="quick-title">تصفّح أقسام <span class="hl">موسيقاتي</span></h2>
+            <div class="quick-grid">
+                <a href="store.html" class="quick-card">
+                    <div class="q-icon">🏪</div>
+                    <h3 id="q1-title">المتجر</h3>
+                    <p id="q1-desc">تشكيلة واسعة من الآلات الموسيقية الأصلية ومعدات الاستوديو</p>
+                    <span class="arr">←</span>
+                </a>
+                <a href="gifts.html" class="quick-card">
+                    <div class="q-icon">🎁</div>
+                    <h3 id="q2-title">الهدايا</h3>
+                    <p id="q2-desc">عروض مجانية وكوبونات هدايا مثالية لعشاق الموسيقى</p>
+                    <span class="arr">←</span>
+                </a>
+                <a href="offers.html" class="quick-card">
+                    <div class="q-icon">🔥</div>
+                    <h3 id="q3-title">العروض الخاصة</h3>
+                    <p id="q3-desc">تخفيضات حصرية وباقات مميزة بأسعار لا تُقاوم</p>
+                    <span class="arr">←</span>
+                </a>
+                <a href="kides.html" class="quick-card">
+                    <div class="q-icon">🎮</div>
+                    <h3 id="q4-title">التسلية</h3>
+                    <p id="q4-desc">اختبر معلوماتك الموسيقية في لعبة تعليمية ممتعة ومثيرة</p>
+                    <span class="arr">←</span>
+                </a>
+                <a href="about.html" class="quick-card">
+                    <div class="q-icon">👥</div>
+                    <h3 id="q5-title">من نحن</h3>
+                    <p id="q5-desc">تعرّف على هوية موسيقاتي وفريقنا المتخصص</p>
+                    <span class="arr">←</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="why-sec">
+            <h2 id="why-title">لماذا <span class="hl">موسيقاتي</span>؟</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="w-icon">🎸</div>
+                    <h3 id="w1-title">آلات أصلية 100%</h3>
+                    <p id="w1-desc">جميع منتجاتنا أصلية ومضمونة من أشهر العلامات التجارية العالمية</p>
+                </div>
+                <div class="why-card">
+                    <div class="w-icon">🚚</div>
+                    <h3 id="w2-title">توصيل سريع وآمن</h3>
+                    <p id="w2-desc">نوصل إلى جميع الدول العربية بتغليف احترافي يحمي منتجك</p>
+                </div>
+                <div class="why-card">
+                    <div class="w-icon">💰</div>
+                    <h3 id="w3-title">أسعار تنافسية</h3>
+                    <p id="w3-desc">أفضل الأسعار في السوق العربي مع خيارات دفع مرنة</p>
+                </div>
+                <div class="why-card">
+                    <div class="w-icon">🎧</div>
+                    <h3 id="w4-title">دعم فني متواصل</h3>
+                    <p id="w4-desc">فريق متخصص جاهز لمساعدتك على مدار الساعة</p>
+                </div>
+                <div class="why-card">
+                    <div class="w-icon">🎁</div>
+                    <h3 id="w5-title">هدايا مجانية</h3>
+                    <p id="w5-desc">احصل على هدايا مجانية مع كل طلب من خلال قسم الهدايا</p>
+                </div>
+                <div class="why-card">
+                    <div class="w-icon">🌍</div>
+                    <h3 id="w6-title">وصول عربي شامل</h3>
+                    <p id="w6-desc">نخدم 15+ دولة عربية بمنصة مصممة خصيصاً لك</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-sec">
+            <h2 id="loc-title">📍 موقع متجرنا</h2>
+            <p id="loc-desc">يزورنا عملاؤنا الكرام في متجرنا الرئيسي الواقع في قلب العاصمة عمّان, الأردن</p>
+            <div class="location-details">
+                <div class="loc-item">
+                    <span class="loc-icon">📍</span>
+                    <h4 id="l1-title">العنوان</h4>
+                    <p id="l1-desc">عمّان — شارع المدينة المنورة</p>
+                </div>
+                <div class="loc-item">
+                    <span class="loc-icon">🕐</span>
+                    <h4 id="l2-title">ساعات العمل</h4>
+                    <p id="l2-desc">السبت - الخميس<br>9 صباحاً - 9 مساءً</p>
+                </div>
+                <div class="loc-item">
+                    <span class="loc-icon">🚗</span>
+                    <h4 id="l3-title">مواقف السيارات</h4>
+                    <p id="l3-desc">مواقف مجانية متوفرة أمام المتجر</p>
+                </div>
+                <div class="loc-item">
+                    <span class="loc-icon">📞</span>
+                    <h4 id="l4-title">تواصل معنا</h4>
+                    <p id="l4-desc">واتساب أو اتصل قبل الزيارة</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-sec">
+            <h2 id="cta-title">جاهز لبدء رحلتك الموسيقية? 🎵</h2>
+            <p id="cta-desc">انضم إلى آلاف العملاء العرب الذين يثقون بمنصة موسيقاتي للحصول على أفضل الأدوات الموسيقية والهدايا المميزة.</p>
+            <a href="store.html" class="btn-p" id="btn-cta">اكتشف المتجر الآن ←</a>
+        </section>
+    </main>
+
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+
+    <script>
+        var userData = JSON.parse(localStorage.getItem('musiqati_user_data')) || null;
+        var userName = userData ? userData.name : '';
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+            updateSettingsUI();
+        }
+        if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-mode'); }
+
+        var currentFontSize = parseInt(localStorage.getItem('musiqati_font_size')) || 16;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+
+        function changeFontSize(action) {
+            currentFontSize += action;
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 24) currentFontSize = 24;
+            document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            localStorage.setItem('musiqati_font_size', currentFontSize);
+        }
+
+        var currentLang = localStorage.getItem('musiqati_lang') || 'ar';
+        var readMode = localStorage.getItem('musiqati_read_mode') === 'true';
+        var readToastTimer = null;
+        var lastReadElement = null;
+        var lastReadTimeout = null;
+
+        function isHomePage() {
+            var path = window.location.pathname;
+            return path.endsWith('index.html') || path === '/' || path.endsWith('/') || path.split('/').pop() === '';
+        }
+
+        function updateReadBtnInline() {
+            var btn = document.getElementById('readBtnInline');
+            if (!btn) return;
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            if (readMode) {
+                btn.classList.add('active');
+                btn.innerText = savedLang === 'ar' ? 'مفعّل' : 'ON';
+            } else {
+                btn.classList.remove('active');
+                btn.innerText = savedLang === 'ar' ? 'معطّل' : 'OFF';
+            }
+            if (readMode) { document.body.classList.add('read-mode-on'); }
+            else {
+                document.body.classList.remove('read-mode-on');
+                speechSynthesis.cancel();
+                clearAllReadHighlights();
+                lastReadElement = null;
+                if (lastReadTimeout) clearTimeout(lastReadTimeout);
+            }
+        }
+
+        function updateSettingsUI() {
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            var isLight = document.body.classList.contains('light-mode');
+            document.getElementById('lang-text').innerText = savedLang === 'ar' ? 'اللغة: العربية' : 'Language: English';
+            document.getElementById('lang-action').innerText = savedLang === 'ar' ? 'English' : 'العربية';
+            document.getElementById('theme-text').innerText = isLight ? (savedLang === 'ar' ? 'الوضع: فاتح' : 'Theme: Light') : (savedLang === 'ar' ? 'الوضع: داكن' : 'Theme: Dark');
+            document.getElementById('theme-action').innerText = isLight ? (savedLang === 'ar' ? 'داكن' : 'Dark') : (savedLang === 'ar' ? 'فاتح' : 'Light');
+            document.getElementById('font-text').innerText = savedLang === 'ar' ? 'حجم الخط' : 'Font Size';
+            document.getElementById('read-text').innerText = savedLang === 'ar' ? 'وضع القراءة' : 'Reading Mode';
+            document.getElementById('settings-text').innerText = savedLang === 'ar' ? 'الإعدادات' : 'Settings';
+            document.getElementById('settings-header-text').innerText = savedLang === 'ar' ? 'الإعدادات' : 'Settings';
+            updateReadBtnInline();
+        }
+
+        function clearAllReadHighlights() {
+            document.querySelectorAll('.read-highlight').forEach(function(el) { el.classList.remove('read-highlight'); });
+        }
+
+        function showReadToast(text) {
+            var toast = document.getElementById('readToast');
+            var toastText = document.getElementById('readToastText');
+            if (!toast || !toastText) return;
+            toastText.innerText = text;
+            toast.classList.add('visible');
+            if (readToastTimer) clearTimeout(readToastTimer);
+            readToastTimer = setTimeout(function() { toast.classList.remove('visible'); }, 2500);
+        }
+
+        function toggleReadMode() {
+            readMode = !readMode;
+            localStorage.setItem('musiqati_read_mode', readMode);
+            updateReadBtnInline();
+            if (readMode) {
+                var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+                showReadToast(savedLang === 'ar' ? '🔊 وضع القراءة مفعّل — اضغط مرتين على أي عنصر' : '🔊 Reading mode ON — Double-click any element');
+            }
+        }
+
+        function isControlElement(el) {
+            if (!el) return true;
+            if (el.classList.contains('settings-btn')) return true;
+            if (el.classList.contains('settings-item')) return true;
+            if (el.classList.contains('settings-action-btn')) return true;
+            if (el.classList.contains('read-btn-inline')) return true;
+            if (el.classList.contains('user-menu-btn')) return true;
+            if (el.classList.contains('user-dropdown-item')) return true;
+            return false;
+        }
+
+        function getReadableText(el) {
+            var text = el.innerText || '';
+            text = text.replace(/←|→/g, '').replace(/\s+/g, ' ').trim();
+            return text;
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!readMode) return;
+            var el = e.target.closest('a, button, .quick-card, .why-card, .btn-p, .btn-s, .loc-item');
+            if (!el) return;
+            if (isControlElement(el)) return;
+            var text = getReadableText(el);
+            if (!text || text.length < 2) return;
+            speechSynthesis.cancel();
+            clearAllReadHighlights();
+            if (lastReadElement === el) { lastReadElement = null; if (lastReadTimeout) clearTimeout(lastReadTimeout); return; }
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            lastReadElement = el;
+            el.classList.add('read-highlight');
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            showReadToast(savedLang === 'ar' ? '🔊 اضغط مرة ثانية للانتقال' : '🔊 Click again to navigate');
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = savedLang === 'ar' ? 'ar-SA' : 'en-US';
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+            utterance.onend = function() { el.classList.remove('read-highlight'); };
+            utterance.onerror = function() { el.classList.remove('read-highlight'); };
+            speechSynthesis.speak(utterance);
+            if (lastReadTimeout) clearTimeout(lastReadTimeout);
+            lastReadTimeout = setTimeout(function() { el.classList.remove('read-highlight'); lastReadElement = null; }, 6000);
+        }, true);
+
+        var transData = {
+            en: {
+                dir: 'ltr', lang: 'en', title: 'Musiqati | Home',
+                home: 'Home', shop: 'Store', gifts: 'Gifts', offers: 'Special Offers', game: 'Entertainment', about: 'About Us', contact: 'Contact',
+                badge: '🎶 Integrated Arabic Musical Platform',
+                hTitle: 'Play Your Melodies With <span class="hl">Musiqati</span>',
+                hDesc: 'An all-in-one Arabic platform combining original musical instruments, unique gifts, and exclusive deals. Explore the world of music with the best prices.',
+                btnShopNow: 'Shop Now 🛒', btnPlayGame: 'Test Your Music Knowledge 🎮',
+                qTitle: 'Browse <span class="hl">Musiqati</span> Sections',
+                q1T: 'Store', q1D: 'Wide selection of original instruments and studio gear',
+                q2T: 'Gifts', q2D: 'Free giveaways and perfect gift coupons for music lovers',
+                q3T: 'Special Offers', q3D: 'Exclusive discounts and unbeatable packages',
+                q4T: 'Entertainment', q4D: 'Test your music knowledge in a fun educational game',
+                q5T: 'About Us', q5D: 'Learn about Musiqati identity and our specialized team',
+                whyTitle: 'Why <span class="hl">Musiqati</span>?',
+                w1T: '100% Original', w1D: 'All our products are authentic and guaranteed from top world brands',
+                w2T: 'Fast Delivery', w2D: 'We ship to all Arab countries with protective professional packaging',
+                w3T: 'Competitive Prices', w3D: 'The best prices in the Arab market with flexible payment options',
+                w4T: 'Continuous Support', w4D: 'A specialized team ready to assist you around the clock',
+                w5T: 'Free Gifts', w5D: 'Get free gifts with every order through our gifts section',
+                w6T: 'Wide Arab Reach', w6D: 'Serving 15+ Arab countries with a customized platform just for you',
+                locT: '📍 Our Location', locD: 'Our valued customers visit us at our main branch in the heart of Amman, Jordan',
+                l1T: 'Address', l1D: 'Amman — Al-Madina Al-Munawarah St.',
+                l2T: 'Working Hours', l2D: 'Saturday - Thursday<br>9 AM - 9 PM',
+                l3T: 'Parking', l3D: 'Free parking spaces available in front of the shop',
+                l4T: 'Connect', l4D: 'WhatsApp or call before visiting',
+                ctaT: 'Ready to Start Your Musical Journey? 🎵',
+                ctaD: 'Join thousands of Arab customers who trust Musiqati for the premium musical tools and exceptional gifts.',
+                btnCta: 'Discover Store Now →',
+                footer: 'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com',
+                arrs: '→',
+                stepLoginTitle: 'Welcome to Musiqati 🎵',
+                stepLoginDesc: 'Enter your name so we can greet you personally',
+                namePlaceholder: 'Type your name here...',
+                nameErrorEmpty: 'Please enter your name first!',
+                nameErrorShort: 'Name is too short, at least 2 characters!',
+                btnSubmitName: 'Enter Now ✨',
+                greetBoxText: 'Hello, ',
+                greetBoxSub: 'Welcome to Musiqati! 🎶',
+                logoutText: 'Sign Out'
+            },
+            ar: {
+                dir: 'rtl', lang: 'ar', title: 'Musiqati | الرئيسية',
+                home: 'الرئيسية', shop: 'المتجر', gifts: 'الهدايا', offers: 'العروض الخاصة', game: 'التسلية', about: 'من نحن', contact: 'تواصل معنا',
+                badge: '🎶 منصة عربية موسيقية متكاملة',
+                hTitle: 'اعزف أنغامك مع <span class="hl">Musiqati</span>',
+                hDesc: 'منصة عربية شاملة تجمع بين بيع الآلات الموسيقية الأصلية والهدايا المميزة والعروض الحصرية. اكتشف عالم الموسيقى مع أفضل الأسعار.',
+                btnShopNow: 'تسوّق الآن 🛒', btnPlayGame: 'اختبر معلوماتك الموسيقية 🎮',
+                qTitle: 'تصفّح أقسام <span class="hl">موسيقاتي</span>',
+                q1T: 'المتجر', q1D: 'تشكيلة واسعة من الآلات الموسيقية الأصلية ومعدات الاستوديو',
+                q2T: 'الهدايا', q2D: 'عروض مجانية وكوبونات هدايا مثالية لعشاق الموسيقى',
+                q3T: 'العروض الخاصة', q3D: 'تخفيضات حصرية وباقات مميزة بأسعار لا تُقاوم',
+                q4T: 'التسلية', q4D: 'اختبر معلوماتك الموسيقية في لعبة تعليمية ممتعة ومثيرة',
+                q5T: 'من نحن', q5D: 'تعرّف على هوية موسيقاتي وفريقنا المتخصص',
+                whyTitle: 'لماذا <span class="hl">موسيقاتي</span>؟',
+                w1T: 'آلات أصلية 100%', w1D: 'جميع منتجاتنا أصلية ومضمونة من أشهر العلامات التجارية العالمية',
+                w2T: 'توصيل سريع وآمن', w2D: 'نوصل إلى جميع الدول العربية بتغليف احترافي يحمي منتجك',
+                w3T: 'أسعار تنافسية', w3D: 'أفضل الأسعار في السوق العربي مع خيارات دفع مرنة',
+                w4T: 'دعم فني متواصل', w4D: 'فريق متخصص جاهز لمساعدتك على مدار الساعة',
+                w5T: 'هدايا مجانية', w5D: 'احصل على هدايا مجانية مع كل طلب من خلال قسم الهدايا',
+                w6T: 'وصول عربي شامل', w6D: 'نخدم 15+ دولة عربية بمنصة مصممة خصيصاً لك',
+                locT: '📍 موقع متجرنا', locD: 'يزورنا عملاؤنا الكرام في متجرنا الرئيسي الواقع في قلب العاصمة عمّان, الأردن',
+                l1T: 'العنوان', l1D: 'عمّان — شارع المدينة المنورة',
+                l2T: 'ساعات العمل', l2D: 'السبت - الخميس<br>9 صباحاً - 9 مساءً',
+                l3T: 'مواقف السيارات', l3D: 'مواقف مجانية متوفرة أمام المتجر',
+                l4T: 'تواصل معنا', l4D: 'واتساب أو اتصل قبل الزيارة',
+                ctaT: 'جاهز لبدء رحلتك الموسيقية؟ 🎵',
+                ctaD: 'انضم إلى آلاف العملاء العرب الذين يثقون بمنصة موسيقاتي للحصول على أفضل الأدوات الموسيقية والهدايا المميزة.',
+                btnCta: 'اكتشف المتجر الآن ←',
+                footer: 'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com',
+                arrs: '←',
+                stepLoginTitle: 'انت الان في وضع الزائر',
+                stepLoginDesc: 'أهلا و سهلا في متجر موسيقاتي',
+                namePlaceholder: 'الرجاء ادخال الاسم...',
+                nameErrorEmpty: 'يرجى إدخال اسمك أولاً!',
+                nameErrorShort: 'الاسم قصير جدا، على الأقل حرفين!',
+                btnSubmitName: 'ادخل الآن ✨',
+                greetBoxText: 'مرحبا، ',
+                greetBoxSub: 'أهلا وسهلا بك في موسيقاتي 🎶',
+                logoutText: 'تسجيل الخروج'
+            }
+        };
+
+        function createGreetParticles() {
+            var container = document.getElementById('greetParticles');
+            if (!container) return;
+            container.innerHTML = '';
+            var colors = ['#d6b37a', '#e8c98a', '#f59e0b', '#8b5cf6', '#ec4899'];
+            for (var i = 0; i < 12; i++) {
+                var p = document.createElement('div');
+                p.classList.add('g-particle');
+                var size = 4 + Math.random() * 8;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                var dur = 4 + Math.random() * 5;
+                p.style.setProperty('--pdur', dur + 's');
+                p.style.setProperty('--px1', (Math.random() * 60 - 30) + 'px');
+                p.style.setProperty('--py1', (Math.random() * 60 - 30) + 'px');
+                p.style.setProperty('--px2', (Math.random() * 60 - 30) + 'px');
+                p.style.setProperty('--py2', (Math.random() * 60 - 30) + 'px');
+                p.style.setProperty('--px3', (Math.random() * 60 - 30) + 'px');
+                p.style.setProperty('--py3', (Math.random() * 60 - 30) + 'px');
+                p.style.animationDelay = (Math.random() * 3) + 's';
+                container.appendChild(p);
+            }
+        }
+
+        function showGreetBox() {
+            var box = document.getElementById('greetBox');
+            var data = transData[currentLang];
+            if (userName && box) {
+                document.getElementById('greetBoxName').innerText = data.greetBoxText + userName + '!';
+                document.getElementById('greetBoxSub').innerText = data.greetBoxSub;
+                box.classList.add('visible');
+                createGreetParticles();
+            }
+        }
+
+        function updateUserUI() {
+            if (userData) {
+                document.getElementById('userMenu').style.display = 'block';
+                document.getElementById('userMenuAvatar').src = userData.avatar;
+                document.getElementById('userMenuName').innerText = userData.name;
+                document.getElementById('userDropdownAvatar').src = userData.avatar;
+                document.getElementById('userDropdownName').innerText = userData.name;
+                document.getElementById('userDropdownEmail').innerText = '';
+            } else {
+                document.getElementById('userMenu').style.display = 'none';
+            }
+        }
+
+        function submitName() {
+            var input = document.getElementById('nameInput');
+            var error = document.getElementById('nameError');
+            var val = input.value.trim();
+            var data = transData[currentLang];
+            input.classList.remove('shake');
+            void input.offsetWidth;
+            if (!val) { error.innerText = data.nameErrorEmpty; input.classList.add('shake'); input.focus(); return; }
+            if (val.length < 2) { error.innerText = data.nameErrorShort; input.classList.add('shake'); input.focus(); return; }
+            error.innerText = '';
+            userName = val;
+            userData = { name: userName, avatar: 'https://ui-avatars.com/api/?name=' + encodeURIComponent(userName) + '&background=d6b37a&color=fff&size=128' };
+            localStorage.setItem('musiqati_user_data', JSON.stringify(userData));
+            document.getElementById('welcomeOverlay').classList.add('hidden');
+            showGreetBox();
+            updateUserUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var nameInput = document.getElementById('nameInput');
+            if (nameInput) {
+                nameInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); submitName(); } });
+                nameInput.addEventListener('input', function() { this.classList.remove('shake'); document.getElementById('nameError').innerText = ''; });
+            }
+            document.addEventListener('click', function(e) {
+                var userMenu = document.getElementById('userMenu');
+                var userDropdown = document.getElementById('userDropdown');
+                var settingsMenu = document.getElementById('settingsMenu');
+                var settingsDropdown = document.getElementById('settingsDropdown');
+                if (userMenu && userDropdown && !userMenu.contains(e.target)) { userDropdown.classList.remove('show'); }
+                if (settingsMenu && settingsDropdown && !settingsMenu.contains(e.target)) { settingsDropdown.classList.remove('show'); }
+            });
+        });
+
+        function toggleUserDropdown() { document.getElementById('userDropdown').classList.toggle('show'); }
+        function toggleSettingsDropdown() { document.getElementById('settingsDropdown').classList.toggle('show'); }
+
+        function logout() {
+            localStorage.removeItem('musiqati_user_data');
+            userData = null;
+            userName = '';
+            updateUserUI();
+            document.getElementById('welcomeOverlay').classList.remove('hidden');
+            document.getElementById('nameInput').value = '';
+            var greetBox = document.getElementById('greetBox');
+            if (greetBox) { greetBox.classList.remove('visible'); }
+            document.getElementById('userDropdown').classList.remove('show');
+        }
+
+        function checkWelcome() {
+            if (userData) {
+                document.getElementById('welcomeOverlay').classList.add('hidden');
+                showGreetBox();
+                updateUserUI();
+            } else {
+                document.getElementById('stepLogin').classList.add('active-step');
+            }
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('musiqati_lang', currentLang);
+            applyLanguage();
+            updateSettingsUI();
+            document.getElementById('settingsDropdown').classList.remove('show');
+        }
+
+        function applyLanguage() {
+            var data = transData[currentLang];
+            document.documentElement.dir = data.dir;
+            document.documentElement.lang = data.lang;
+            document.getElementById('page-title').innerText = data.title;
+            document.getElementById('lnk-home').innerText = data.home;
+            document.getElementById('lnk-shop').innerText = data.shop;
+            document.getElementById('lnk-gifts').innerText = data.gifts;
+            document.getElementById('lnk-offers').innerText = data.offers;
+            document.getElementById('lnk-game').innerText = data.game;
+            document.getElementById('lnk-about').innerText = data.about;
+            document.getElementById('lnk-contact').innerText = data.contact;
+            document.getElementById('hero-badge').innerText = data.badge;
+            document.getElementById('hero-title').innerHTML = data.hTitle;
+            document.getElementById('hero-desc').innerText = data.hDesc;
+            document.getElementById('btn-shop-now').innerText = data.btnShopNow;
+            document.getElementById('btn-play-game').innerText = data.btnPlayGame;
+            document.getElementById('quick-title').innerHTML = data.qTitle;
+            document.getElementById('q1-title').innerText = data.q1T; document.getElementById('q1-desc').innerText = data.q1D;
+            document.getElementById('q2-title').innerText = data.q2T; document.getElementById('q2-desc').innerText = data.q2D;
+            document.getElementById('q3-title').innerText = data.q3T; document.getElementById('q3-desc').innerText = data.q3D;
+            document.getElementById('q4-title').innerText = data.q4T; document.getElementById('q4-desc').innerText = data.q4D;
+            document.getElementById('q5-title').innerText = data.q5T; document.getElementById('q5-desc').innerText = data.q5D;
+            document.getElementById('why-title').innerHTML = data.whyTitle;
+            document.getElementById('w1-title').innerText = data.w1T; document.getElementById('w1-desc').innerText = data.w1D;
+            document.getElementById('w2-title').innerText = data.w2T; document.getElementById('w2-desc').innerText = data.w2D;
+            document.getElementById('w3-title').innerText = data.w3T; document.getElementById('w3-desc').innerText = data.w3D;
+            document.getElementById('w4-title').innerText = data.w4T; document.getElementById('w4-desc').innerText = data.w4D;
+            document.getElementById('w5-title').innerText = data.w5T; document.getElementById('w5-desc').innerText = data.w5D;
+            document.getElementById('w6-title').innerText = data.w6T; document.getElementById('w6-desc').innerText = data.w6D;
+            document.getElementById('loc-title').innerText = data.locT;
+            document.getElementById('loc-desc').innerText = data.locD;
+            document.getElementById('l1-title').innerText = data.l1T; document.getElementById('l1-desc').innerText = data.l1D;
+            document.getElementById('l2-title').innerText = data.l2T; document.getElementById('l2-desc').innerHTML = data.l2D;
+            document.getElementById('l3-title').innerText = data.l3T; document.getElementById('l3-desc').innerText = data.l3D;
+            document.getElementById('l4-title').innerText = data.l4T; document.getElementById('l4-desc').innerText = data.l4D;
+            document.getElementById('cta-title').innerText = data.ctaT;
+            document.getElementById('cta-desc').innerText = data.ctaD;
+            document.getElementById('btn-cta').innerText = data.btnCta;
+            document.getElementById('footer-text').innerHTML = data.footer;
+            document.querySelectorAll('.arr').forEach(function(el) { el.innerText = data.arrs; });
+            document.getElementById('step-login-title').innerText = data.stepLoginTitle;
+            document.getElementById('step-login-desc').innerText = data.stepLoginDesc;
+            document.getElementById('nameInput').placeholder = data.namePlaceholder;
+            document.getElementById('btnSubmitName').innerText = data.btnSubmitName;
+            document.getElementById('logout-text').innerText = data.logoutText;
+            if (userName) {
+                document.getElementById('greetBoxName').innerText = data.greetBoxText + userName + '!';
+                document.getElementById('greetBoxSub').innerText = data.greetBoxSub;
+            }
+            document.getElementById('nameError').innerText = '';
+            updateSettingsUI();
+        }
+
+        window.onload = function() {
+            applyLanguage();
+            checkWelcome();
+        }
+
+        var notes = ['🎵', '🎶', '🎼', '🎹', '🎸', '🎻'];
+        function createNote() {
+            var container = document.getElementById('spamContainer');
+            if (!container) return;
+            var noteEl = document.createElement('div');
+            noteEl.classList.add('flying-note');
+            noteEl.innerText = notes[Math.floor(Math.random() * notes.length)];
+            var randomLeft = Math.random() * 100;
+            var duration = 5 + Math.random() * 6;
+            var drift = (Math.random() * 200) - 100;
+            var rotation = Math.random() * 360;
+            noteEl.style.left = randomLeft + 'vw';
+            noteEl.style.setProperty('--duration', duration + 's');
+            noteEl.style.setProperty('--drift', drift + 'px');
+            noteEl.style.setProperty('--rot', rotation + 'deg');
+            var colors = ['#d6b37a', '#e8c98a', '#94a3b8', '#8b5cf6'];
+            noteEl.style.color = colors[Math.floor(Math.random() * colors.length)];
+            container.appendChild(noteEl);
+            setTimeout(function() { noteEl.remove(); }, duration * 1000);
+        }
+        setInterval(createNote, 400);
+    </script>
+</body>
+</html>

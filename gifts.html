@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | الهدايا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --header: rgba(15, 23, 42, 0.92);
+            --text: #fff;
+            --sub: #94a3b8;
+            --accent: #d6b37a;
+            --glow: rgba(214, 179, 122, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --base-font-size: 16px;
+        }
+
+        body.light-mode {
+            --bg: #faf6ee;
+            --card: #fff;
+            --header: rgba(250, 246, 238, 0.92);
+            --text: #1a1a2e;
+            --sub: #64748b;
+            --accent: #b45309;
+            --glow: rgba(180, 83, 9, 0.15);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        body.read-mode-on a,
+        body.read-mode-on button,
+        body.read-mode-on .gift-card {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🔊%3C/text%3E%3C/svg%3E") 4 4, pointer;
+        }
+
+        body.read-mode-on .btn-claim {
+            cursor: pointer;
+        }
+
+        .read-highlight {
+            outline: 2px solid #2ecc71 !important;
+            outline-offset: 3px !important;
+            border-radius: 12px;
+            transition: outline 0.2s, outline-offset 0.2s;
+        }
+
+        .read-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 99998;
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2);
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .read-toast.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 9999;
+            background: var(--header);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 85px;
+            height: 85px;
+            max-height: 85px;
+            min-width: 85px;
+            object-fit: contain;
+            border-radius: 12px;
+            transition: 0.3s;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 1.625rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--sub);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--accent);
+            background: var(--glow);
+        }
+
+        main {
+            padding-top: 150px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .page-hdr h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-hdr h1 .hl {
+            color: var(--accent);
+        }
+
+        .page-hdr p {
+            color: var(--sub);
+            font-size: 1.063rem;
+            margin-bottom: 40px;
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gift-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .g-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .gift-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .gift-card p {
+            color: var(--sub);
+            font-size: 0.938rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-claim {
+            background: linear-gradient(135deg, var(--accent), #e8c98a);
+            color: #0f172a;
+            border: none;
+            padding: 10px 24px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.938rem;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-claim:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: var(--card);
+            padding: 30px;
+            text-align: center;
+            color: var(--sub);
+            border-top: 1px solid var(--border);
+            font-size: 0.938rem;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        @media(max-width: 768px) {
+            header {
+                min-height: auto;
+                padding: 15px 0;
+            }
+            main {
+                padding-top: 220px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .logo-img { width: 60px; height: 60px; min-width: 60px; max-height: 60px; }
+            .logo-text { font-size: 1.3rem; }
+            .nav-links li a { padding: 6px 10px; font-size: 0.8rem; }
+            .page-hdr h1 { font-size: 1.8rem; }
+            .page-hdr p { font-size: 0.95rem; margin-bottom: 30px; }
+            .gifts-grid { grid-template-columns: 1fr; gap: 20px; }
+            .gift-card { padding: 30px 20px; border-radius: 18px; }
+            .g-icon { font-size: 2.5rem; }
+            .gift-card h3 { font-size: 1.2rem; }
+            .gift-card p { font-size: 0.875rem; }
+            footer { padding: 20px 15px; font-size: 0.85rem; }
+            .read-toast { font-size: 0.8rem; padding: 10px 20px; }
+        }
+
+        @media(max-width: 380px) {
+            .page-hdr h1 { font-size: 1.5rem; }
+            .gift-card { padding: 25px 15px; }
+            .btn-claim { padding: 10px 18px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="read-toast" id="readToast">🔊 <span id="readToastText">اضغط مرة ثانية للانتقال</span></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Musiqati Logo" class="logo-img" onerror="this.src='mosiqati logo.png';">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" class="active" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" id="lnk-game">التسلية</a></li>
+                <li><a href="about.html" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hdr">
+            <h1 id="hdr-title">صندوق <span class="hl">الهدايا والمكافآت</span> 🎁</h1>
+            <p id="hdr-desc">تقديرًا لعملائنا الكرام، نقدم لكم مجموعة من الكوبونات والهدايا الحصرية المجانية</p>
+        </div>
+        <div class="gifts-grid">
+            <div class="gift-card">
+                <div class="g-icon">🎫</div>
+                <h3 id="g1-title">كوبون خصم 15%</h3>
+                <p id="g1-desc">كود خصم فعال على جميع المشتريات القادمة من المتجر بدون حد أدنى.</p>
+                <button class="btn-claim" onclick="claimGift(1)" id="g1-btn">احصل على الكود</button>
+            </div>
+            <div class="gift-card">
+                <div class="g-icon">🎵</div>
+                <h3 id="g2-title">دورة تعليمية مجانية</h3>
+                <p id="g2-desc">اشتراك مجاني لمدة شهر في منصة تعليم العزف على الجيتار أو البيانو للمبتدئين.</p>
+                <button class="btn-claim" onclick="claimGift(2)" id="g2-btn">تفعيل الهدية</button>
+            </div>
+            <div class="gift-card">
+                <div class="g-icon">🚚</div>
+                <h3 id="g3-title">توصيل مجاني بالكامل</h3>
+                <p id="g3-desc">كوبون شحن مجاني لأي مكان عند شرائك لآلتين موسيقيتين أو أكثر.</p>
+                <button class="btn-claim" onclick="claimGift(3)" id="g3-btn">احصل على الشحن</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        var currentFontSize = parseInt(localStorage.getItem('musiqati_font_size')) || 16;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+
+        var readMode = localStorage.getItem('musiqati_read_mode') === 'true';
+        var readToastTimer = null;
+        var lastReadElement = null;
+        var lastReadTimeout = null;
+
+        if (readMode) {
+            document.body.classList.add('read-mode-on');
+        }
+
+        function clearAllReadHighlights() {
+            document.querySelectorAll('.read-highlight').forEach(function (el) {
+                el.classList.remove('read-highlight');
+            });
+        }
+
+        function showReadToast(text) {
+            var toast = document.getElementById('readToast');
+            var toastText = document.getElementById('readToastText');
+            if (!toast || !toastText) return;
+            toastText.innerText = text;
+            toast.classList.add('visible');
+            if (readToastTimer) clearTimeout(readToastTimer);
+            readToastTimer = setTimeout(function () {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        function isControlElement(el) {
+            if (!el) return true;
+            if (el.classList.contains('btn-claim')) return true;
+            return false;
+        }
+
+        function getReadableText(el) {
+            var text = el.innerText || '';
+            text = text.replace(/←|→/g, '').replace(/\s+/g, ' ').trim();
+            return text;
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!readMode) return;
+
+            var el = e.target.closest('a, button, .gift-card');
+            if (!el) return;
+            if (isControlElement(el)) return;
+
+            var text = getReadableText(el);
+            if (!text || text.length < 2) return;
+
+            speechSynthesis.cancel();
+            clearAllReadHighlights();
+
+            if (lastReadElement === el) {
+                lastReadElement = null;
+                if (lastReadTimeout) clearTimeout(lastReadTimeout);
+                return;
+            }
+
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            lastReadElement = el;
+            el.classList.add('read-highlight');
+
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            showReadToast(savedLang === 'ar' ? '🔊 اضغط مرة ثانية للانتقال' : '🔊 Click again to navigate');
+
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = savedLang === 'ar' ? 'ar-SA' : 'en-US';
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+
+            utterance.onend = function () {
+                el.classList.remove('read-highlight');
+            };
+
+            utterance.onerror = function () {
+                el.classList.remove('read-highlight');
+            };
+
+            speechSynthesis.speak(utterance);
+
+            if (lastReadTimeout) clearTimeout(lastReadTimeout);
+            lastReadTimeout = setTimeout(function () {
+                el.classList.remove('read-highlight');
+                lastReadElement = null;
+            }, 6000);
+
+        }, true);
+
+        function claimGift(num) {
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            if (num === 1) {
+                alert(savedLang === 'en' ? 'Your Code: MUSIC15' : 'كود الخصم الخاص بك هو: MUSIC15');
+            } else if (num === 2) {
+                alert(savedLang === 'en' ? 'Course Link Sent To Your Registered Email!' : 'تم إرسال رابط الدورة إلى بريدك الإلكتروني!');
+            } else if (num === 3) {
+                alert(savedLang === 'en' ? 'Free Shipping Code: FREESHIP' : 'كود الشحن المجاني: FREESHIP');
+            }
+        }
+
+        var transData = {
+            en: {
+                dir: 'ltr',
+                lang: 'en',
+                title: 'Musiqati | Gifts',
+                home: 'Home',
+                shop: 'Store',
+                gifts: 'Gifts',
+                offers: 'Special Offers',
+                game: 'Entertainment',
+                about: 'About Us',
+                contact: 'Contact',
+                hT: 'Gifts & <span class="hl">Rewards Box</span> 🎁',
+                hD: 'In appreciation of our valued customers, we offer exclusive free coupons and gifts',
+                g1T: '15% Off Coupon',
+                g1D: 'An active discount code on all upcoming purchases with no minimum order.',
+                g1B: 'Get Code',
+                g2T: 'Free Learning Course',
+                g2D: 'Free one-month subscription to learn playing guitar or piano for beginners.',
+                g2B: 'Activate Gift',
+                g3T: '100% Free Shipping',
+                g3D: 'Free shipping coupon anywhere when you purchase two or more instruments.',
+                g3B: 'Get Shipping',
+                footer: 'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            },
+            ar: {
+                dir: 'rtl',
+                lang: 'ar',
+                title: 'Musiqati | الهدايا',
+                home: 'الرئيسية',
+                shop: 'المتجر',
+                gifts: 'الهدايا',
+                offers: 'العروض الخاصة',
+                game: 'التسلية',
+                about: 'من نحن',
+                contact: 'تواصل معنا',
+                hT: 'صندوق <span class="hl">الهدايا والمكافآت</span> 🎁',
+                hD: 'تقديرًا لعملائنا الكرام، نقدم لكم مجموعة من الكوبونات والهدايا الحصرية المجانية',
+                g1T: 'كوبون خصم 15%',
+                g1D: 'كود خصم فعال على جميع المشتريات القادمة من المتجر بدون حد أدنى.',
+                g1B: 'احصل على الكود',
+                g2T: 'دورة تعليمية مجانية',
+                g2D: 'اشتراك مجاني لمدة شهر في منصة تعليم العزف على الجيتار أو البيانو للمبتدئين.',
+                g2B: 'تفعيل الهدية',
+                g3T: 'توصيل مجاني بالكامل',
+                g3D: 'كوبون شحن مجاني لأي مكان عند شرائك لآلتين موسيقيتين أو أكثر.',
+                g3B: 'احصل على الشحن',
+                footer: 'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            }
+        };
+
+        function applyLanguage() {
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            var data = transData[savedLang];
+            document.documentElement.dir = data.dir;
+            document.documentElement.lang = data.lang;
+            document.getElementById('page-title').innerText = data.title;
+            document.getElementById('lnk-home').innerText = data.home;
+            document.getElementById('lnk-shop').innerText = data.shop;
+            document.getElementById('lnk-gifts').innerText = data.gifts;
+            document.getElementById('lnk-offers').innerText = data.offers;
+            document.getElementById('lnk-game').innerText = data.game;
+            document.getElementById('lnk-about').innerText = data.about;
+            document.getElementById('lnk-contact').innerText = data.contact;
+            document.getElementById('hdr-title').innerHTML = data.hT;
+            document.getElementById('hdr-desc').innerText = data.hD;
+            document.getElementById('g1-title').innerText = data.g1T;
+            document.getElementById('g1-desc').innerText = data.g1D;
+            document.getElementById('g1-btn').innerText = data.g1B;
+            document.getElementById('g2-title').innerText = data.g2T;
+            document.getElementById('g2-desc').innerText = data.g2D;
+            document.getElementById('g2-btn').innerText = data.g2B;
+            document.getElementById('g3-title').innerText = data.g3T;
+            document.getElementById('g3-desc').innerText = data.g3D;
+            document.getElementById('g3-btn').innerText = data.g3B;
+            document.getElementById('footer-text').innerHTML = data.footer;
+        }
+
+        window.onload = function () {
+            applyLanguage();
+        };
+    </script>
+</body>
+</html>

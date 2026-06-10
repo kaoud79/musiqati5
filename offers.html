@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Musiqati | العروض الخاصة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --header: rgba(15, 23, 42, 0.92);
+            --text: #fff;
+            --sub: #94a3b8;
+            --accent: #d6b37a;
+            --glow: rgba(214, 179, 122, 0.25);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --base-font-size: 16px;
+        }
+
+        body.light-mode {
+            --bg: #faf6ee;
+            --card: #fff;
+            --header: rgba(250, 246, 238, 0.92);
+            --text: #1a1a2e;
+            --sub: #64748b;
+            --accent: #b45309;
+            --glow: rgba(180, 83, 9, 0.15);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        body.read-mode-on a,
+        body.read-mode-on button,
+        body.read-mode-on .offer-card,
+        body.read-mode-on .coupon-box {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🔊%3C/text%3E%3C/svg%3E") 4 4, pointer;
+        }
+
+        body.read-mode-on .close-modal-btn,
+        body.read-mode-on .btn-copy {
+            cursor: pointer;
+        }
+
+        .read-highlight {
+            outline: 2px solid #2ecc71 !important;
+            outline-offset: 3px !important;
+            border-radius: 12px;
+            transition: outline 0.2s, outline-offset 0.2s;
+        }
+
+        .read-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 99998;
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2);
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .read-toast.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .promo-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #b45309, var(--accent));
+            color: #0f172a;
+            text-align: center;
+            padding: 8px 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            z-index: 10000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 40px;
+            z-index: 9999;
+            background: var(--header);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 85px;
+            height: 85px;
+            max-height: 85px;
+            min-width: 85px;
+            object-fit: contain;
+            border-radius: 12px;
+            transition: 0.3s;
+            display: block;
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.625rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--sub);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--accent);
+            background: var(--glow);
+        }
+
+        main {
+            padding-top: 190px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .page-hdr h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-hdr h1 .hl {
+            color: var(--accent);
+        }
+
+        .page-hdr p {
+            color: var(--sub);
+            font-size: 1.063rem;
+            margin-bottom: 40px;
+        }
+
+        .offers-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .offer-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: 0.3s;
+        }
+
+        html[dir="ltr"] .offer-card {
+            text-align: left;
+            border-left: none;
+            border-right: 5px solid var(--accent);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .offer-icon {
+            font-size: 3.5rem;
+        }
+
+        .offer-details h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .offer-details p {
+            color: var(--sub);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 11000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .coupon-modal {
+            background: var(--card);
+            border: 2px solid var(--accent);
+            padding: 35px;
+            border-radius: 24px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transform: scale(0.7);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+
+        .modal-overlay.show .coupon-modal {
+            transform: scale(1);
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-modal-btn:hover { color: #e74c3c; }
+
+        html[dir="ltr"] .close-modal-btn {
+            left: auto;
+            right: 15px;
+        }
+
+        .coupon-box {
+            background: rgba(214, 179, 122, 0.1);
+            border: 2px dashed var(--accent);
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 2px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .coupon-box:hover {
+            background: rgba(214, 179, 122, 0.2);
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: var(--card);
+            padding: 30px;
+            text-align: center;
+            color: var(--sub);
+            border-top: 1px solid var(--border);
+            font-size: 0.938rem;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        @media(max-width: 768px) {
+            .promo-banner {
+                font-size: 0.85rem;
+                padding: 6px;
+            }
+            header {
+                top: 35px;
+                min-height: auto;
+                padding: 15px 0;
+            }
+            main {
+                padding-top: 240px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .offer-card {
+                flex-direction: column;
+                text-align: center !important;
+                gap: 15px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .logo-img { width: 60px; height: 60px; min-width: 60px; max-height: 60px; }
+            .logo-text { font-size: 1.3rem; }
+            .nav-links li a { padding: 6px 10px; font-size: 0.8rem; }
+            main { padding-top: 250px; }
+            .page-hdr h1 { font-size: 1.8rem; }
+            .page-hdr p { font-size: 0.95rem; margin-bottom: 30px; }
+            .offers-container { gap: 20px; }
+            .offer-card { padding: 20px; border-radius: 16px; }
+            .offer-icon { font-size: 2.5rem; }
+            .offer-details h3 { font-size: 1.15rem; }
+            .offer-details p { font-size: 0.9rem; }
+            .coupon-modal { padding: 25px 20px; }
+            .coupon-box { font-size: 1.2rem; padding: 10px; }
+            .btn-copy { padding: 10px; font-size: 0.95rem; }
+            footer { padding: 20px 15px; font-size: 0.85rem; }
+            .read-toast { font-size: 0.8rem; padding: 10px 20px; }
+        }
+
+        @media (max-width: 380px) {
+            .promo-banner { font-size: 0.75rem; padding: 4px 5px; }
+            header { top: 30px; }
+            main { padding-top: 230px; }
+            .page-hdr h1 { font-size: 1.5rem; }
+            .offer-card { padding: 15px; gap: 10px; }
+            .coupon-modal { padding: 20px 15px; }
+            .coupon-box { font-size: 1rem; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="read-toast" id="readToast">🔊 <span id="readToastText">اضغط مرة ثانية للانتقال</span></div>
+
+    <div class="modal-overlay" id="couponModalOverlay">
+        <div class="coupon-modal">
+            <button class="close-modal-btn" onclick="closeCouponModal()">&times;</button>
+            <span style="font-size: 3.5rem;">🎁</span>
+            <h2 style="color: var(--accent); margin-top: 10px; font-weight: 800;" id="modal-title">هدية زيارة الموقع!</h2>
+            <p style="color: var(--sub); margin-top: 8px; font-size: 0.95rem;" id="modal-desc">شكرًا لزيارتك لنا اليوم! استخدم هذا الكوبون الحصري للحصول على خصم بقيمة 15 دينار/دولار فوراً عند إتمام طلبك.</p>
+            <div class="coupon-box" onclick="copyCouponCode()">
+                <span id="couponCode">KAMIL15</span> 📋
+            </div>
+            <button class="btn-copy" onclick="copyCouponCode()" id="modal-btn-txt">نسخ رمز الكوبون ✨</button>
+        </div>
+    </div>
+
+    <div class="promo-banner" id="promoBanner">🎉 زور الموقع واربح مايك بقيمة 15 دينار! 🎤 واصل التصفح للاشتراك بسحب الجوائز اليومية 🎉</div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Musiqati Logo" class="logo-img" onerror="this.src='mosiqati logo.png';">
+                <span class="logo-text">Musiqati</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" id="lnk-home">الرئيسية</a></li>
+                <li><a href="store.html" id="lnk-shop">المتجر</a></li>
+                <li><a href="gifts.html" id="lnk-gifts">الهدايا</a></li>
+                <li><a href="offers.html" class="active" id="lnk-offers">العروض الخاصة</a></li>
+                <li><a href="kides.html" id="lnk-game">التسلية</a></li>
+                <li><a href="about.html" id="lnk-about">من نحن</a></li>
+                <li><a href="contact.html" id="lnk-contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hdr">
+            <h1 id="hdr-title">العروض والخصومات <span class="hl">الحصرية</span> 🏷️</h1>
+            <p id="hdr-desc">استمتع بأقوى العروض والخصومات التلقائية على أرقى الآلات الموسيقية</p>
+        </div>
+
+        <div class="offers-container">
+            <div class="offer-card">
+                <div class="offer-icon">🎤</div>
+                <div class="offer-details">
+                    <h3 id="of1-title">مسابقة زيارة الموقع الكبرى</h3>
+                    <p id="of1-desc">بمجرد تصفحك وزيارتك لموقع موسيقاتي اليوم، تدخل السحب تلقائياً لربح ميكروفون استوديو احترافي بقيمة 15 دينار أردني مجاناً! يتم الإعلان عن الفائزين نهاية كل أسبوع.</p>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🎫</div>
+                <div class="offer-details">
+                    <h3 id="of-coupon-title">كوبون ترحيبي الفوري (KAMIL15)</h3>
+                    <p id="of-coupon-desc">احصل على خصم فوري بقيمة 15 دينار/دولار عند استخدام الكوبون الممنوح لك مجاناً بمناسبة زيارتك للموقع اليوم. طبقه مباشرة عند الدفع في سلة مشترياتك!</p>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">💰</div>
+                <div class="offer-details">
+                    <h3 id="of2-title">خصم السلة الذهبي التلقائي (15%)</h3>
+                    <p id="of2-desc">تسوق بحرية من متجرنا! إذا وصلت قيمة مشترياتك الإجمالية في السلة إلى 300 $ أو أكثر، سيقوم النظام بتطبيق خصم فوري ومباشر بنسبة 15% على كامل الفاتورة عند الدفع.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer-text">تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com</footer>
+
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        var currentFontSize = parseInt(localStorage.getItem('musiqati_font_size')) || 16;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+
+        var readMode = localStorage.getItem('musiqati_read_mode') === 'true';
+        var readToastTimer = null;
+        var lastReadElement = null;
+        var lastReadTimeout = null;
+
+        if (readMode) {
+            document.body.classList.add('read-mode-on');
+        }
+
+        function clearAllReadHighlights() {
+            document.querySelectorAll('.read-highlight').forEach(function (el) {
+                el.classList.remove('read-highlight');
+            });
+        }
+
+        function showReadToast(text) {
+            var toast = document.getElementById('readToast');
+            var toastText = document.getElementById('readToastText');
+            if (!toast || !toastText) return;
+            toastText.innerText = text;
+            toast.classList.add('visible');
+            if (readToastTimer) clearTimeout(readToastTimer);
+            readToastTimer = setTimeout(function () {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        function isControlElement(el) {
+            if (!el) return true;
+            if (el.classList.contains('close-modal-btn')) return true;
+            if (el.classList.contains('btn-copy')) return true;
+            if (el.classList.contains('coupon-box')) return true;
+            return false;
+        }
+
+        function getReadableText(el) {
+            var text = el.innerText || '';
+            text = text.replace(/←|→/g, '').replace(/\s+/g, ' ').trim();
+            return text;
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!readMode) return;
+
+            var el = e.target.closest('a, button, .offer-card');
+            if (!el) return;
+            if (isControlElement(el)) return;
+
+            var text = getReadableText(el);
+            if (!text || text.length < 2) return;
+
+            speechSynthesis.cancel();
+            clearAllReadHighlights();
+
+            if (lastReadElement === el) {
+                lastReadElement = null;
+                if (lastReadTimeout) clearTimeout(lastReadTimeout);
+                return;
+            }
+
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            lastReadElement = el;
+            el.classList.add('read-highlight');
+
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            showReadToast(savedLang === 'ar' ? '🔊 اضغط مرة ثانية للانتقال' : '🔊 Click again to navigate');
+
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = savedLang === 'ar' ? 'ar-SA' : 'en-US';
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+
+            utterance.onend = function () {
+                el.classList.remove('read-highlight');
+            };
+
+            utterance.onerror = function () {
+                el.classList.remove('read-highlight');
+            };
+
+            speechSynthesis.speak(utterance);
+
+            if (lastReadTimeout) clearTimeout(lastReadTimeout);
+            lastReadTimeout = setTimeout(function () {
+                el.classList.remove('read-highlight');
+                lastReadElement = null;
+            }, 6000);
+
+        }, true);
+
+        function checkCouponModal() {
+            if (!sessionStorage.getItem('musiqati_coupon_shown')) {
+                setTimeout(function () {
+                    document.getElementById('couponModalOverlay').classList.add('show');
+                }, 1000);
+            }
+        }
+
+        function closeCouponModal() {
+            document.getElementById('couponModalOverlay').classList.remove('show');
+            sessionStorage.setItem('musiqati_coupon_shown', 'true');
+        }
+
+        function copyCouponCode() {
+            var codeText = document.getElementById('couponCode').innerText;
+            navigator.clipboard.writeText(codeText).then(function () {
+                var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+                alert(savedLang === 'en' ? 'Coupon copied successfully! 🎉' : 'تم نسخ الكوبون بنجاح! 🎉 استعمله بالمتجر.');
+                closeCouponModal();
+            });
+        }
+
+        var transData = {
+            en: {
+                dir: 'ltr',
+                lang: 'en',
+                title: 'Musiqati | Special Offers',
+                banner: '🎉 Visit the site and win a microphone worth 15 JD! Keep browsing to enter daily draws 🎉',
+                home: 'Home',
+                shop: 'Store',
+                gifts: 'Gifts',
+                offers: 'Special Offers',
+                game: 'Entertainment',
+                about: 'About Us',
+                contact: 'Contact',
+                hT: 'Exclusive <span class="hl">Offers & Discounts</span> 🏷️',
+                hD: 'Enjoy the strongest automatic discounts on the finest musical instruments',
+                of1T: 'Grand Website Visit Contest',
+                of1D: 'Just by browsing and visiting Musiqati today, you automatically enter the draw to win a professional studio microphone worth 15 JD for free! Winners announced every weekend.',
+                of2T: 'Automatic Golden Basket Discount (15%)',
+                of2D: 'Shop freely! If your total purchase value in the cart reaches $300 or more, the system will instantly apply a 15% discount on the entire invoice at checkout.',
+                ofCoupT: 'Welcome Coupon Discount (KAMIL15)',
+                ofCoupD: 'Get an instant $15 discount when using the coupon code granted to you for free on your visit today. Apply it at your cart checkout!',
+                mT: 'Website Visitor Gift! 🎁',
+                mD: 'Thank you for visiting us today! Use this exclusive coupon code to get an instant $15 discount on your order checkout.',
+                mBtn: 'Copy Coupon Code ✨',
+                footer: 'Developed by student <strong>Kamil Kaoud</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            },
+            ar: {
+                dir: 'rtl',
+                lang: 'ar',
+                title: 'Musiqati | العروض الخاصة',
+                banner: '🎉 زور الموقع واربح مايك بقيمة 15 دينار! واصل التصفح للاشتراك بسحب الجوائز اليومية 🎉',
+                home: 'الرئيسية',
+                shop: 'المتجر',
+                gifts: 'الهدايا',
+                offers: 'العروض الخاصة',
+                game: 'التسلية',
+                about: 'من نحن',
+                contact: 'تواصل معنا',
+                hT: 'العروض والخصومات <span class="hl">الحصرية</span> 🏷️',
+                hD: 'استمتع بأقوى العروض والخصومات التلقائية على أرقى الآلات الموسيقية',
+                of1T: 'مسابقة زيارة الموقع الكبرى',
+                of1D: 'بمجرد تصفحك وزيارتك لموقع موسيقاتي اليوم، تدخل السحب تلقائيا لربح ميكروفون استوديو احترافي بقيمة 15 دينار أردني مجانا يتم الإعلان عن الفائزين نهاية كل أسبوع.',
+                of2T: 'خصم السلة الذهبي التلقائي (15%)',
+                of2D: 'تسوق بحرية من متجرنا إذا وصلت قيمة مشترياتك الإجمالية في السلة إلى 300 دينار أو أكثر، سيقوم النظام بتطبيق خصم فوري ومباشر بنسبة 15% على كامل الفاتورة عند الدفع.',
+                ofCoupT: 'الكوبون الترحيبي الفوري (KAMIL15)',
+                ofCoupD: 'احصل على خصم فوري بقيمة 15 دينار عند استخدام الكوبون الممنوح لك مجانا بمناسبة زيارتك للموقع اليوم طبقه مباشرة عند الدفع في سلة مشترياتك!',
+                mT: 'هدية زيارة الموقع! 🎁',
+                mD: 'شكرًا لزيارتك لنا اليوم استخدم هذا الكوبون الحصري للحصول على خصم بقيمة 15 دينار فورا عند إتمام طلبك.',
+                mBtn: 'نسخ رمز الكوبون ✨',
+                footer: 'تطوير الطالب <strong>كامل القاعود</strong> &nbsp;|&nbsp; 📧 kamilkaoud2@gmail.com'
+            }
+        };
+
+        function applyLanguage() {
+            var savedLang = localStorage.getItem('musiqati_lang') || 'ar';
+            var data = transData[savedLang];
+            document.documentElement.dir = data.dir;
+            document.documentElement.lang = data.lang;
+            document.getElementById('page-title').innerText = data.title;
+            document.getElementById('promoBanner').innerText = data.banner;
+            document.getElementById('lnk-home').innerText = data.home;
+            document.getElementById('lnk-shop').innerText = data.shop;
+            document.getElementById('lnk-gifts').innerText = data.gifts;
+            document.getElementById('lnk-offers').innerText = data.offers;
+            document.getElementById('lnk-game').innerText = data.game;
+            document.getElementById('lnk-about').innerText = data.about;
+            document.getElementById('lnk-contact').innerText = data.contact;
+            document.getElementById('hdr-title').innerHTML = data.hT;
+            document.getElementById('hdr-desc').innerText = data.hD;
+            document.getElementById('of1-title').innerText = data.of1T;
+            document.getElementById('of1-desc').innerText = data.of1D;
+            document.getElementById('of2-title').innerText = data.of2T;
+            document.getElementById('of2-desc').innerText = data.of2D;
+            document.getElementById('of-coupon-title').innerText = data.ofCoupT;
+            document.getElementById('of-coupon-desc').innerText = data.ofCoupD;
+            document.getElementById('modal-title').innerText = data.mT;
+            document.getElementById('modal-desc').innerText = data.mD;
+            document.getElementById('modal-btn-txt').innerText = data.mBtn;
+            document.getElementById('footer-text').innerHTML = data.footer;
+            checkCouponModal();
+        }
+
+        window.onload = function () {
+            applyLanguage();
+        };
+    </script>
+</body>
+</html>
